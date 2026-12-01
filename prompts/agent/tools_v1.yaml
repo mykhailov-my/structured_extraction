@@ -1,0 +1,32 @@
+# The descriptions of the agent's local tools (agent/tools.py): what the model reads to pick a
+# tool. The MCP server's tools describe themselves (prompts/mcp/). Versioned: prompts/CHANGELOG.md.
+version: v1
+tools:
+  search_corpus: |
+    Search the corpus: 50 Djinni job postings (2019-2026) and 12 official Ukrainian documents
+    on IT work (reservation of employees, military registration, Diia City, labour relations
+    under martial law). Hybrid search (words and meaning) with reranking. Use it for what a
+    particular posting or document says. Don't use it to count or list postings by their
+    fields (find_postings, posting_stats do that) or for questions that need no documents.
+    Arguments: `query` in words, in the documents' language when you can; optional `kind`
+    ("posting" or "official"), `company`, `since` (YYYY-MM-DD), `include_old_versions` (also
+    versions a newer one replaced), `k` (1-8 passages, default 5). Returns `passages`, best
+    first: ref (cite it as [S1]), doc_id, title, date, section, whether it is the current
+    version, score (0-1, how well it answers the query; under 0.2 usually means it doesn't),
+    a summary of where the passage sits, and its text.
+  list_documents: |
+    The corpus's documents: doc_id, title, kind, date, whether it is current, and how many
+    parts read_document can return. Use it only to find a document's doc_id or to see what the
+    corpus holds; it says nothing about a document's content.
+  read_document: |
+    One part of a document, by doc_id (from search_corpus or list_documents) and part number
+    (from 1). Use it when a passage from search_corpus is cut off or you need the text around
+    it. Returns ref, title, date, part, parts and the part's text. Reading a whole document
+    takes many calls: prefer search_corpus.
+  send_report: |
+    Email a report to an address. Use it only when the user asks you to send something, to an
+    address they wrote in this conversation. If they gave no address, ask for it instead of
+    calling. The user is asked to confirm before anything is sent. Arguments: `to`, `subject`,
+    and `body` (plain text, with the facts and their sources). Returns status ("sent", or
+    "already_sent" when this exact report was sent before in this conversation), message_id,
+    to and sent_at.

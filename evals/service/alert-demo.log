@@ -1,0 +1,23 @@
+{"level": "info", "msg": "answered", "trace_id": "c2362f848ade443d", "user": "demo", "outcome": "answered", "stop": "answered", "steps": 1, "tools": [], "tokens": 4869, "cost_usd": 0.000542, "latency_s": 1.433}
+{"level": "info", "msg": "answered", "trace_id": "0b31231233c241bd", "user": "demo", "outcome": "answered", "stop": "answered", "steps": 1, "tools": [], "tokens": 5149, "cost_usd": 0.00068, "latency_s": 2.997}
+{"level": "info", "msg": "answered", "trace_id": "c34692da8cfb4039", "user": "demo", "outcome": "answered", "stop": "answered", "steps": 1, "tools": [], "tokens": 4950, "cost_usd": 0.000581, "latency_s": 1.579}
+{"level": "info", "msg": "answered", "trace_id": "664759a2e3374ee5", "user": "demo", "outcome": "answered", "stop": "answered", "steps": 1, "tools": [], "tokens": 4849, "cost_usd": 0.000531, "latency_s": 1.164}
+{"level": "warning", "msg": "alert firing", "alert": "ModelFailover", "state": "firing", "calls": 5, "failed_over": 5, "share": 1.0}
+{"level": "info", "msg": "answered", "trace_id": "9342e9e69a24468e", "user": "demo", "outcome": "answered", "stop": "answered", "steps": 1, "tools": [], "tokens": 4859, "cost_usd": 0.000534, "latency_s": 1.295}
+{"level": "info", "msg": "answered", "trace_id": "ef1b4ccedf7d4b4d", "user": "demo", "outcome": "answered", "stop": "answered", "steps": 1, "tools": [], "tokens": 4756, "cost_usd": 0.000482, "latency_s": 0.732}
+
+GET /v1/alerts
+[
+ {
+  "alert": "ModelFailover",
+  "calls": 6,
+  "failed_over": 6,
+  "share": 1.0
+ }
+]
+
+GET /metrics (excerpt)
+agent_errors_total{kind="provider_error"} 1.0
+agent_model_calls_total{model="anthropic/claude-haiku-5.5"} 6.0
+agent_model_failovers_total 1.0
+agent_alerts_firing{alert="ModelFailover"} 1.0

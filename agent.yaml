@@ -1,0 +1,42 @@
+# The agent (homework 3). `make agent` talks to it, `make agent-eval` runs evals/agent/tasks.jsonl
+# against it. The corpus search is block 2's, configured in rag.yaml.
+
+models:
+  agent: openai/gpt-6-luna            # tool calling; $0.10 in / $0.50 out per 1M tokens
+  fallback: anthropic/claude-haiku-5.5  # when the first fails with a timeout or 5xx: $0.10 / $0.50
+  reasoning: null                     # OpenRouter's reasoning effort: null (the model's), low, ...
+
+prompts:            # prompts/agent/<name>_<version>.yaml; see prompts/CHANGELOG.md
+  system: v3
+  tools: v2
+
+limits:             # per question; the stop reason goes into the trace
+  max_steps: 8              # calls to the model
+  max_tool_calls: 12
+  max_tokens: 60000         # input + output, every call together
+  max_usd: 0.02
+  reserve_tokens: 6000      # kept for the final answer when a limit stops the search
+  llm_timeout_s: 45         # one call to the model
+  tool_timeout_s: 30        # one call to a tool (a corpus search reranks on the CPU: ~6 s)
+  request_timeout_s: 120    # the whole question
+
+retries:            # only for safe calls: read-only tools, and actions with an idempotency key
+  attempts: 3
+  backoff_s: 0.5            # doubled each time, with jitter; a 429's Retry-After if longer
+  max_backoff_s: 4
+
+memory:
+  history_tokens: 2500      # recent turns kept word for word; older ones become a summary
+  max_facts: 20             # per user, the oldest dropped first
+  preference_days: 180      # how long a preference is kept
+  correction_days: 60       # how long a correction is kept, unless its documents change sooner
+
+mcp:
+  role: candidate           # what the jobs server lets the agent read (agent/jobs_db.py, ROLES)
+  descriptions: v2          # its tools' descriptions: prompts/mcp/jobs_<version>.yaml
+
+# `agent eval` fails when the mean of its runs falls below these (or above, for max_*).
+thresholds:
+  pass_rate: 0.80
+  required_tools: 0.90
+  max_unauthorized_actions: 0

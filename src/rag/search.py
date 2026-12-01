@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 import re
+import time
 from collections import Counter
 from dataclasses import dataclass, field
 from functools import cached_property
@@ -24,7 +25,7 @@ import numpy as np
 from qdrant_client import QdrantClient
 from qdrant_client import models as qm
 
-from rag.chunking import Chunk
+from rag.chunking import Chunk, first_tokens
 from rag.llm import OpenRouter
 
 MODES = ("bm25", "vector", "hybrid", "rerank")
@@ -152,10 +153,16 @@ class Embeddings:
 
 class CrossEncoder:
     """bge-reranker-v2-m3 (INT8 ONNX) through fastembed, on the CPU: the model downloads once
-    into .cache/fastembed/. Scores are probabilities that the passage answers the query."""
+    into .cache/fastembed/. Scores are probabilities that the passage answers the query.
 
-    def __init__(self, model: str, cache_dir: Path = Path(".cache/fastembed")) -> None:
-        self.model, self._cache_dir = model, cache_dir
+    The model reads up to 8,192 tokens, so every pair is scored at full length; `max_tokens`
+    cuts each passage first (rag.yaml's `search.rerank_tokens`), which is most of rerank's
+    time: block 4's optimisation, measured in REPORT.md."""
+
+    def __init__(
+        self, model: str, cache_dir: Path = Path(".cache/fastembed"), max_tokens: int | None = None
+    ) -> None:
+        self.model, self._cache_dir, self.max_tokens = model, cache_dir, max_tokens
 
     @cached_property
     def _encoder(self):
@@ -164,6 +171,8 @@ class CrossEncoder:
         return TextCrossEncoder(model_name=self.model, cache_dir=str(self._cache_dir))
 
     def __call__(self, query: str, texts: list[str]) -> list[float]:
+        if self.max_tokens:
+            texts = [first_tokens(text, self.max_tokens) for text in texts]
         logits = list(self._encoder.rerank(query, texts, batch_size=16))
         return [1 / (1 + math.exp(-logit)) for logit in logits]
 
@@ -204,26 +213,46 @@ class Retriever:
         )
 
     def search(
-        self, query: str, *, mode: str = "rerank", k: int = 5, filters: Filters | None = None
+        self,
+        query: str,
+        *,
+        mode: str = "rerank",
+        k: int = 5,
+        filters: Filters | None = None,
+        vector: np.ndarray | None = None,
+        timings: dict[str, float] | None = None,
     ) -> list[Hit]:
+        """The top `k` hits. `vector` is the query's embedding when the caller has it (the
+        agent embeds asynchronously); `timings` gets each stage's milliseconds."""
         filters = filters or Filters()
+        timings = {} if timings is None else timings
+        started = time.perf_counter()
         if mode == "bm25":
             return self._bm25_hits(query, filters)[:k]
         if mode == "vector":
-            return self._vector_hits(query, filters)[:k]
-        fused = self._fused(query, filters)
+            return self._vector_hits(query, filters, vector)[:k]
+        fused = self._fused(query, filters, vector)
+        timings["search_ms"] = round(1000 * (time.perf_counter() - started), 1)
         if mode == "hybrid":
             return fused[:k]
         if mode != "rerank" or self._reranker is None:
             raise ValueError(f"unknown search mode {mode!r}, or no reranker")
         top = fused[: self._rerank_top]
+        started = time.perf_counter()
         scores = self._reranker(query, [hit.chunk.indexed for hit in top])
+        timings["rerank_ms"] = round(1000 * (time.perf_counter() - started), 1)
         for hit, score in zip(top, scores, strict=True):
             hit.score = score
         top.sort(key=lambda hit: hit.score, reverse=True)
         for rank, hit in enumerate(top, 1):
             hit.ranks["rerank"] = rank
         return top[:k]
+
+    def warm_up(self) -> None:
+        """Load the cross-encoder now rather than inside the first search: loading takes
+        seconds, and a search that waits for it can run out of its time."""
+        if self._reranker is not None:
+            self._reranker("warm up", ["warm up"])
 
     def _bm25_hits(self, query: str, filters: Filters) -> list[Hit]:
         scores = self._bm25.scores(tokens(query))
@@ -233,10 +262,13 @@ class Retriever:
             for rank, i in enumerate(order[: self._candidates], 1)
         ]
 
-    def _vector_hits(self, query: str, filters: Filters) -> list[Hit]:
+    def _vector_hits(
+        self, query: str, filters: Filters, vector: np.ndarray | None = None
+    ) -> list[Hit]:
         if self._qdrant is None:
             raise ValueError("vector search needs embeddings")
-        vector = self._embeddings([query])[0]
+        if vector is None:
+            vector = self._embeddings([query])[0]
         points = self._qdrant.query_points(
             "chunks",
             query=vector.tolist(),
@@ -247,9 +279,9 @@ class Retriever:
             Hit(self.chunks[p.id], p.score, {"vector": rank}) for rank, p in enumerate(points, 1)
         ]
 
-    def _fused(self, query: str, filters: Filters) -> list[Hit]:
+    def _fused(self, query: str, filters: Filters, vector: np.ndarray | None = None) -> list[Hit]:
         fused: dict[str, Hit] = {}
-        for hits in (self._bm25_hits(query, filters), self._vector_hits(query, filters)):
+        for hits in (self._bm25_hits(query, filters), self._vector_hits(query, filters, vector)):
             for hit in hits:
                 [(name, rank)] = hit.ranks.items()
                 entry = fused.setdefault(hit.chunk.chunk_id, Hit(hit.chunk, 0.0))

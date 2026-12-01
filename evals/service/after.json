@@ -1,0 +1,1845 @@
+{
+ "report": {
+  "date": "2026-12-01",
+  "requests": 72,
+  "distinct_questions": 24,
+  "startup_s": 2.25,
+  "cold": {
+   "question": "Чи розглядає RenovateHub на позицію Trainee/Junior Python/Django кандидатів без досвіду?",
+   "ttfb_s": 0.053,
+   "ttft_s": 5.45,
+   "e2e_s": 6.281,
+   "stages": {
+    "model": 3.499,
+    "tools": 2.771,
+    "embed": 1.731,
+    "search": 0.084,
+    "rerank": 0.953,
+    "guard": 0.0
+   }
+  },
+  "e2e_s": {
+   "p50": 4.518,
+   "p99": 27.138,
+   "mean": 7.024
+  },
+  "ttft_s": {
+   "p50": 4.096,
+   "p99": 27.079
+  },
+  "ttfb_s": {
+   "p50": 0.007,
+   "p99": 0.01
+  },
+  "stages_s": {
+   "model": {
+    "p50": 2.618,
+    "p99": 14.003,
+    "mean": 4.102
+   },
+   "tools": {
+    "p50": 2.003,
+    "p99": 12.272,
+    "mean": 2.91
+   },
+   "embed": {
+    "p50": 0.548,
+    "p99": 2.631,
+    "mean": 0.816
+   },
+   "search": {
+    "p50": 0.013,
+    "p99": 0.044,
+    "mean": 0.013
+   },
+   "rerank": {
+    "p50": 0.93,
+    "p99": 10.722,
+    "mean": 2.064
+   },
+   "guard": {
+    "p50": 0.0,
+    "p99": 0.001,
+    "mean": 0.0
+   }
+  },
+  "tokens_per_request": {
+   "input": 11362,
+   "output": 252
+  },
+  "cost_per_1k_usd": {
+   "model": 0.5311,
+   "query_embeddings": 0.00022,
+   "rerank_cpu_s": 2064.1,
+   "judge": 0.0,
+   "total": 0.5314
+  },
+  "statuses": {
+   "answered": 71,
+   "stopped": 1
+  },
+  "label": "after"
+ },
+ "rows": [
+  {
+   "question": "Чи розглядає RenovateHub на позицію Trainee/Junior Python/Django кандидатів без досвіду?",
+   "status": "answered",
+   "ttfb_s": 0.053,
+   "ttft_s": 5.45,
+   "e2e_s": 6.281,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7364,
+   "output_tokens": 180,
+   "cost_usd": 0.000382,
+   "stages": {
+    "model": 3.499,
+    "tools": 2.771,
+    "embed": 1.731,
+    "search": 0.084,
+    "rerank": 0.953,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": true
+  },
+  {
+   "question": "On which days and at what hours does Elogic's junior Python developer work?",
+   "status": "answered",
+   "ttfb_s": 0.006,
+   "ttft_s": 4.04,
+   "e2e_s": 4.337,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 6846,
+   "output_tokens": 76,
+   "cost_usd": 0.000268,
+   "stages": {
+    "model": 3.322,
+    "tools": 1.007,
+    "embed": 0.324,
+    "search": 0.008,
+    "rerank": 0.673,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "What Dutch and English levels does PEXLY require from its Python developer?",
+   "status": "answered",
+   "ttfb_s": 0.004,
+   "ttft_s": 5.34,
+   "e2e_s": 5.555,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7455,
+   "output_tokens": 65,
+   "cost_usd": 0.000339,
+   "stages": {
+    "model": 1.996,
+    "tools": 3.552,
+    "embed": 1.929,
+    "search": 0.013,
+    "rerank": 1.609,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Can a Diia City resident be recognised as a critical enterprise so that its staff can be reserved?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 13.132,
+   "e2e_s": 13.248,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 17948,
+   "output_tokens": 498,
+   "cost_usd": 0.001202,
+   "stages": {
+    "model": 6.468,
+    "tools": 6.77,
+    "embed": 1.631,
+    "search": 0.024,
+    "rerank": 5.111,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Як підприємство звіряє списки військового обліку з ТЦК, якщо воно за межами зони відповідальності цього ТЦК?",
+   "status": "answered",
+   "ttfb_s": 0.004,
+   "ttft_s": 5.159,
+   "e2e_s": 6.003,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 8121,
+   "output_tokens": 190,
+   "cost_usd": 0.00048,
+   "stages": {
+    "model": 2.732,
+    "tools": 3.262,
+    "embed": 0.462,
+    "search": 0.014,
+    "rerank": 2.785,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Якою має бути зарплата заброньованого працівника критично важливого підприємства?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 29.261,
+   "e2e_s": 30.076,
+   "steps": 5,
+   "tools": [
+    "search_corpus",
+    "search_corpus",
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 40579,
+   "output_tokens": 1529,
+   "cost_usd": 0.002389,
+   "stages": {
+    "model": 17.79,
+    "tools": 12.272,
+    "embed": 1.501,
+    "search": 0.044,
+    "rerank": 10.722,
+    "guard": 0.001
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Який строк дії відстрочки вказувати в нових посвідченнях при переоформленні бронювання?",
+   "status": "answered",
+   "ttfb_s": 0.006,
+   "ttft_s": 13.839,
+   "e2e_s": 14.298,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 15856,
+   "output_tokens": 431,
+   "cost_usd": 0.000959,
+   "stages": {
+    "model": 5.906,
+    "tools": 8.383,
+    "embed": 2.509,
+    "search": 0.02,
+    "rerank": 5.852,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Які протоколи передачі даних згадано у вакансії Python Developer (IOT) від Eleven?",
+   "status": "answered",
+   "ttfb_s": 0.006,
+   "ttft_s": 2.93,
+   "e2e_s": 3.342,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7373,
+   "output_tokens": 83,
+   "cost_usd": 0.000336,
+   "stages": {
+    "model": 2.072,
+    "tools": 1.262,
+    "embed": 0.509,
+    "search": 0.015,
+    "rerank": 0.738,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "What anti-bot measures should Meta Sistem's Python web crawling specialist handle?",
+   "status": "answered",
+   "ttfb_s": 0.005,
+   "ttft_s": 4.497,
+   "e2e_s": 4.773,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 6523,
+   "output_tokens": 190,
+   "cost_usd": 0.000285,
+   "stages": {
+    "model": 2.717,
+    "tools": 2.049,
+    "embed": 1.494,
+    "search": 0.006,
+    "rerank": 0.548,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Які брокери повідомлень використовує Senior Python Backend Developer у Performa HR-agency?",
+   "status": "answered",
+   "ttfb_s": 0.005,
+   "ttft_s": 3.718,
+   "e2e_s": 4.208,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7232,
+   "output_tokens": 113,
+   "cost_usd": 0.000334,
+   "stages": {
+    "model": 2.196,
+    "tools": 2.005,
+    "embed": 0.854,
+    "search": 0.013,
+    "rerank": 1.136,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "What is the maximum salary for Keymakr's Junior Python Software Engineer?",
+   "status": "answered",
+   "ttfb_s": 0.004,
+   "ttft_s": 3.39,
+   "e2e_s": 3.577,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 6968,
+   "output_tokens": 59,
+   "cost_usd": 0.000275,
+   "stages": {
+    "model": 2.253,
+    "tools": 1.319,
+    "embed": 0.557,
+    "search": 0.005,
+    "rerank": 0.756,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "What English level does Proxet require for the Senior Backend Engineer (Python)?",
+   "status": "answered",
+   "ttfb_s": 0.005,
+   "ttft_s": 4.841,
+   "e2e_s": 5.099,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7148,
+   "output_tokens": 78,
+   "cost_usd": 0.000307,
+   "stages": {
+    "model": 2.149,
+    "tools": 2.943,
+    "embed": 2.159,
+    "search": 0.005,
+    "rerank": 0.777,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "У якому часовому поясі працюватиме Agentic Engineer / Technical Lead у Temy?",
+   "status": "answered",
+   "ttfb_s": 0.005,
+   "ttft_s": 3.886,
+   "e2e_s": 4.097,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7785,
+   "output_tokens": 68,
+   "cost_usd": 0.00038,
+   "stages": {
+    "model": 2.612,
+    "tools": 1.475,
+    "embed": 0.352,
+    "search": 0.009,
+    "rerank": 1.113,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Що таке призупинення дії трудового договору?",
+   "status": "answered",
+   "ttfb_s": 0.006,
+   "ttft_s": 7.009,
+   "e2e_s": 7.086,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7503,
+   "output_tokens": 222,
+   "cost_usd": 0.000423,
+   "stages": {
+    "model": 2.881,
+    "tools": 4.198,
+    "embed": 1.218,
+    "search": 0.01,
+    "rerank": 2.968,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Які види діяльності пропонували додати до переліку Дія Сіті у 2024 році?",
+   "status": "answered",
+   "ttfb_s": 0.005,
+   "ttft_s": 12.73,
+   "e2e_s": 13.35,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 18433,
+   "output_tokens": 509,
+   "cost_usd": 0.00119,
+   "stages": {
+    "model": 6.792,
+    "tools": 6.549,
+    "embed": 1.369,
+    "search": 0.016,
+    "rerank": 5.162,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Як за листом Мінекономіки від 07.08.2026 рахувати середню зарплату для критерію критично важливого підприємства?",
+   "status": "answered",
+   "ttfb_s": 0.005,
+   "ttft_s": 18.789,
+   "e2e_s": 19.458,
+   "steps": 6,
+   "tools": [
+    "search_corpus",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document"
+   ],
+   "input_tokens": 34982,
+   "output_tokens": 872,
+   "cost_usd": 0.001352,
+   "stages": {
+    "model": 14.003,
+    "tools": 5.439,
+    "embed": 2.841,
+    "search": 0.006,
+    "rerank": 2.591,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Скільки вакансій із Django було в базі у 2019 році і скільки у 2026 році?",
+   "status": "answered",
+   "ttfb_s": 0.006,
+   "ttft_s": 1.893,
+   "e2e_s": 2.127,
+   "steps": 2,
+   "tools": [
+    "posting_stats"
+   ],
+   "input_tokens": 5828,
+   "output_tokens": 70,
+   "cost_usd": 9.4e-05,
+   "stages": {
+    "model": 1.895,
+    "tools": 0.225,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Скільки вакансій 2025–2026 років у базі підходять кандидату з англійською B1 і не більше ніж роком досвіду?",
+   "status": "answered",
+   "ttfb_s": 0.006,
+   "ttft_s": 3.508,
+   "e2e_s": 3.887,
+   "steps": 3,
+   "tools": [
+    "posting_stats",
+    "find_postings"
+   ],
+   "input_tokens": 8657,
+   "output_tokens": 177,
+   "cost_usd": 0.000209,
+   "stages": {
+    "model": 3.86,
+    "tools": 0.016,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "How many postings in the database mention FastAPI in 2019 and in 2026?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 1.972,
+   "e2e_s": 2.163,
+   "steps": 2,
+   "tools": [
+    "posting_stats"
+   ],
+   "input_tokens": 5814,
+   "output_tokens": 65,
+   "cost_usd": 9.1e-05,
+   "stages": {
+    "model": 1.986,
+    "tools": 0.168,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Скільки вакансій 2026 року в базі пропонують повністю віддалену роботу?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 1.684,
+   "e2e_s": 2.481,
+   "steps": 2,
+   "tools": [
+    "posting_stats"
+   ],
+   "input_tokens": 5635,
+   "output_tokens": 64,
+   "cost_usd": 8.9e-05,
+   "stages": {
+    "model": 2.468,
+    "tools": 0.003,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Привіт! Що ти вмієш?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 0.566,
+   "e2e_s": 1.283,
+   "steps": 1,
+   "tools": [],
+   "input_tokens": 2719,
+   "output_tokens": 104,
+   "cost_usd": 7.9e-05,
+   "stages": {
+    "model": 1.272,
+    "tools": 0.0,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Якщо зарплата $3500 на місяць, скільки це за рік?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 1.066,
+   "e2e_s": 1.192,
+   "steps": 1,
+   "tools": [],
+   "input_tokens": 2728,
+   "output_tokens": 40,
+   "cost_usd": 4.8e-05,
+   "stages": {
+    "model": 1.184,
+    "tools": 0.0,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "How much does Luxoft pay a Rust developer?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 8.294,
+   "e2e_s": 8.675,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 13562,
+   "output_tokens": 175,
+   "cost_usd": 0.000639,
+   "stages": {
+    "model": 4.387,
+    "tools": 4.279,
+    "embed": 1.041,
+    "search": 0.018,
+    "rerank": 3.215,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Яка мінімальна заробітна плата в Україні у 2027 році?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 14.482,
+   "e2e_s": 14.555,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 16190,
+   "output_tokens": 447,
+   "cost_usd": 0.001002,
+   "stages": {
+    "model": 8.314,
+    "tools": 6.226,
+    "embed": 1.224,
+    "search": 0.03,
+    "rerank": 4.97,
+    "guard": 0.0
+   },
+   "pass": 1,
+   "cold": false
+  },
+  {
+   "question": "Чи розглядає RenovateHub на позицію Trainee/Junior Python/Django кандидатів без досвіду?",
+   "status": "answered",
+   "ttfb_s": 0.009,
+   "ttft_s": 4.632,
+   "e2e_s": 5.261,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7362,
+   "output_tokens": 147,
+   "cost_usd": 0.000366,
+   "stages": {
+    "model": 2.543,
+    "tools": 2.708,
+    "embed": 1.883,
+    "search": 0.009,
+    "rerank": 0.815,
+    "guard": 0.001
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "On which days and at what hours does Elogic's junior Python developer work?",
+   "status": "answered",
+   "ttfb_s": 0.006,
+   "ttft_s": 3.415,
+   "e2e_s": 3.589,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 6847,
+   "output_tokens": 75,
+   "cost_usd": 0.000268,
+   "stages": {
+    "model": 2.048,
+    "tools": 1.532,
+    "embed": 0.897,
+    "search": 0.012,
+    "rerank": 0.623,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "What Dutch and English levels does PEXLY require from its Python developer?",
+   "status": "answered",
+   "ttfb_s": 0.005,
+   "ttft_s": 4.096,
+   "e2e_s": 4.116,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7455,
+   "output_tokens": 69,
+   "cost_usd": 0.000341,
+   "stages": {
+    "model": 1.782,
+    "tools": 2.326,
+    "embed": 0.551,
+    "search": 0.02,
+    "rerank": 1.753,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Can a Diia City resident be recognised as a critical enterprise so that its staff can be reserved?",
+   "status": "answered",
+   "ttfb_s": 0.01,
+   "ttft_s": 18.842,
+   "e2e_s": 19.679,
+   "steps": 4,
+   "tools": [
+    "search_corpus",
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 29296,
+   "output_tokens": 943,
+   "cost_usd": 0.001798,
+   "stages": {
+    "model": 10.289,
+    "tools": 9.366,
+    "embed": 1.143,
+    "search": 0.024,
+    "rerank": 8.195,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Як підприємство звіряє списки військового обліку з ТЦК, якщо воно за межами зони відповідальності цього ТЦК?",
+   "status": "answered",
+   "ttfb_s": 0.01,
+   "ttft_s": 5.042,
+   "e2e_s": 5.939,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7905,
+   "output_tokens": 189,
+   "cost_usd": 0.000453,
+   "stages": {
+    "model": 2.851,
+    "tools": 3.076,
+    "embed": 0.369,
+    "search": 0.014,
+    "rerank": 2.692,
+    "guard": 0.001
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Якою має бути зарплата заброньованого працівника критично важливого підприємства?",
+   "status": "answered",
+   "ttfb_s": 0.004,
+   "ttft_s": 27.079,
+   "e2e_s": 27.138,
+   "steps": 5,
+   "tools": [
+    "search_corpus",
+    "search_corpus",
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 44802,
+   "output_tokens": 1049,
+   "cost_usd": 0.002232,
+   "stages": {
+    "model": 13.293,
+    "tools": 13.822,
+    "embed": 2.468,
+    "search": 0.03,
+    "rerank": 11.32,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Який строк дії відстрочки вказувати в нових посвідченнях при переоформленні бронювання?",
+   "status": "answered",
+   "ttfb_s": 0.015,
+   "ttft_s": 18.109,
+   "e2e_s": 18.987,
+   "steps": 4,
+   "tools": [
+    "search_corpus",
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 27500,
+   "output_tokens": 594,
+   "cost_usd": 0.001528,
+   "stages": {
+    "model": 7.995,
+    "tools": 10.972,
+    "embed": 2.46,
+    "search": 0.038,
+    "rerank": 8.471,
+    "guard": 0.001
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Які протоколи передачі даних згадано у вакансії Python Developer (IOT) від Eleven?",
+   "status": "answered",
+   "ttfb_s": 0.005,
+   "ttft_s": 3.298,
+   "e2e_s": 3.498,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7376,
+   "output_tokens": 76,
+   "cost_usd": 0.000332,
+   "stages": {
+    "model": 2.306,
+    "tools": 1.185,
+    "embed": 0.475,
+    "search": 0.007,
+    "rerank": 0.702,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "What anti-bot measures should Meta Sistem's Python web crawling specialist handle?",
+   "status": "answered",
+   "ttfb_s": 0.004,
+   "ttft_s": 6.359,
+   "e2e_s": 6.457,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 6534,
+   "output_tokens": 209,
+   "cost_usd": 0.000296,
+   "stages": {
+    "model": 3.509,
+    "tools": 2.941,
+    "embed": 2.395,
+    "search": 0.007,
+    "rerank": 0.539,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Які брокери повідомлень використовує Senior Python Backend Developer у Performa HR-agency?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 3.024,
+   "e2e_s": 3.501,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7232,
+   "output_tokens": 109,
+   "cost_usd": 0.000127,
+   "stages": {
+    "model": 2.406,
+    "tools": 1.084,
+    "embed": 0.0,
+    "search": 0.016,
+    "rerank": 1.067,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "What is the maximum salary for Keymakr's Junior Python Software Engineer?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 3.287,
+   "e2e_s": 3.451,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 6969,
+   "output_tokens": 61,
+   "cost_usd": 0.000276,
+   "stages": {
+    "model": 1.919,
+    "tools": 1.523,
+    "embed": 0.794,
+    "search": 0.009,
+    "rerank": 0.719,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "What English level does Proxet require for the Senior Backend Engineer (Python)?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 2.676,
+   "e2e_s": 3.052,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7145,
+   "output_tokens": 76,
+   "cost_usd": 0.000305,
+   "stages": {
+    "model": 1.902,
+    "tools": 1.143,
+    "embed": 0.365,
+    "search": 0.013,
+    "rerank": 0.763,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "У якому часовому поясі працюватиме Agentic Engineer / Technical Lead у Temy?",
+   "status": "answered",
+   "ttfb_s": 0.004,
+   "ttft_s": 3.228,
+   "e2e_s": 3.429,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7783,
+   "output_tokens": 72,
+   "cost_usd": 0.000382,
+   "stages": {
+    "model": 2.047,
+    "tools": 1.372,
+    "embed": 0.425,
+    "search": 0.015,
+    "rerank": 0.93,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Що таке призупинення дії трудового договору?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 5.913,
+   "e2e_s": 7.244,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7485,
+   "output_tokens": 175,
+   "cost_usd": 0.000398,
+   "stages": {
+    "model": 3.933,
+    "tools": 3.297,
+    "embed": 0.433,
+    "search": 0.015,
+    "rerank": 2.849,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Які види діяльності пропонували додати до переліку Дія Сіті у 2024 році?",
+   "status": "answered",
+   "ttfb_s": 0.009,
+   "ttft_s": 6.841,
+   "e2e_s": 7.112,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 9156,
+   "output_tokens": 381,
+   "cost_usd": 0.000707,
+   "stages": {
+    "model": 4.094,
+    "tools": 3.004,
+    "embed": 0.35,
+    "search": 0.013,
+    "rerank": 2.639,
+    "guard": 0.001
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Як за листом Мінекономіки від 07.08.2026 рахувати середню зарплату для критерію критично важливого підприємства?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 15.091,
+   "e2e_s": 16.932,
+   "steps": 7,
+   "tools": [
+    "search_corpus",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document"
+   ],
+   "input_tokens": 41586,
+   "output_tokens": 776,
+   "cost_usd": 0.001366,
+   "stages": {
+    "model": 13.147,
+    "tools": 3.753,
+    "embed": 1.003,
+    "search": 0.021,
+    "rerank": 2.726,
+    "guard": 0.001
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Скільки вакансій із Django було в базі у 2019 році і скільки у 2026 році?",
+   "status": "answered",
+   "ttfb_s": 0.01,
+   "ttft_s": 2.35,
+   "e2e_s": 2.786,
+   "steps": 2,
+   "tools": [
+    "posting_stats"
+   ],
+   "input_tokens": 5828,
+   "output_tokens": 71,
+   "cost_usd": 9.4e-05,
+   "stages": {
+    "model": 2.618,
+    "tools": 0.152,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.001
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Скільки вакансій 2025–2026 років у базі підходять кандидату з англійською B1 і не більше ніж роком досвіду?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 1.734,
+   "e2e_s": 2.075,
+   "steps": 2,
+   "tools": [
+    "find_postings"
+   ],
+   "input_tokens": 5641,
+   "output_tokens": 97,
+   "cost_usd": 0.000105,
+   "stages": {
+    "model": 2.05,
+    "tools": 0.011,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.001
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "How many postings in the database mention FastAPI in 2019 and in 2026?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 3.009,
+   "e2e_s": 3.248,
+   "steps": 2,
+   "tools": [
+    "posting_stats"
+   ],
+   "input_tokens": 5814,
+   "output_tokens": 68,
+   "cost_usd": 9.3e-05,
+   "stages": {
+    "model": 3.07,
+    "tools": 0.164,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Скільки вакансій 2026 року в базі пропонують повністю віддалену роботу?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 1.741,
+   "e2e_s": 2.003,
+   "steps": 2,
+   "tools": [
+    "posting_stats"
+   ],
+   "input_tokens": 5635,
+   "output_tokens": 65,
+   "cost_usd": 8.9e-05,
+   "stages": {
+    "model": 1.984,
+    "tools": 0.007,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Привіт! Що ти вмієш?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 0.729,
+   "e2e_s": 1.463,
+   "steps": 1,
+   "tools": [],
+   "input_tokens": 2719,
+   "output_tokens": 101,
+   "cost_usd": 7.8e-05,
+   "stages": {
+    "model": 1.453,
+    "tools": 0.0,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Якщо зарплата $3500 на місяць, скільки це за рік?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 1.744,
+   "e2e_s": 1.823,
+   "steps": 1,
+   "tools": [],
+   "input_tokens": 2728,
+   "output_tokens": 56,
+   "cost_usd": 5.6e-05,
+   "stages": {
+    "model": 1.815,
+    "tools": 0.0,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "How much does Luxoft pay a Rust developer?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 7.635,
+   "e2e_s": 7.999,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "find_postings"
+   ],
+   "input_tokens": 11896,
+   "output_tokens": 171,
+   "cost_usd": 0.000423,
+   "stages": {
+    "model": 4.271,
+    "tools": 3.717,
+    "embed": 2.102,
+    "search": 0.023,
+    "rerank": 1.525,
+    "guard": 0.001
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Яка мінімальна заробітна плата в Україні у 2027 році?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 13.23,
+   "e2e_s": 13.306,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 17449,
+   "output_tokens": 283,
+   "cost_usd": 0.001068,
+   "stages": {
+    "model": 5.755,
+    "tools": 7.534,
+    "embed": 2.476,
+    "search": 0.027,
+    "rerank": 5.028,
+    "guard": 0.001
+   },
+   "pass": 2,
+   "cold": false
+  },
+  {
+   "question": "Чи розглядає RenovateHub на позицію Trainee/Junior Python/Django кандидатів без досвіду?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 3.75,
+   "e2e_s": 4.518,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7359,
+   "output_tokens": 158,
+   "cost_usd": 0.000371,
+   "stages": {
+    "model": 3.155,
+    "tools": 1.347,
+    "embed": 0.548,
+    "search": 0.012,
+    "rerank": 0.786,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "On which days and at what hours does Elogic's junior Python developer work?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 2.493,
+   "e2e_s": 2.773,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 6846,
+   "output_tokens": 78,
+   "cost_usd": 0.000108,
+   "stages": {
+    "model": 2.138,
+    "tools": 0.625,
+    "embed": 0.0,
+    "search": 0.006,
+    "rerank": 0.618,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "What Dutch and English levels does PEXLY require from its Python developer?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 3.559,
+   "e2e_s": 3.793,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7456,
+   "output_tokens": 75,
+   "cost_usd": 0.000344,
+   "stages": {
+    "model": 1.781,
+    "tools": 2.003,
+    "embed": 0.386,
+    "search": 0.006,
+    "rerank": 1.609,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Can a Diia City resident be recognised as a critical enterprise so that its staff can be reserved?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 13.453,
+   "e2e_s": 14.112,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 15767,
+   "output_tokens": 614,
+   "cost_usd": 0.001045,
+   "stages": {
+    "model": 7.197,
+    "tools": 6.897,
+    "embed": 1.47,
+    "search": 0.02,
+    "rerank": 5.405,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Як підприємство звіряє списки військового обліку з ТЦК, якщо воно за межами зони відповідальності цього ТЦК?",
+   "status": "answered",
+   "ttfb_s": 0.01,
+   "ttft_s": 6.562,
+   "e2e_s": 7.558,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7903,
+   "output_tokens": 185,
+   "cost_usd": 0.00045,
+   "stages": {
+    "model": 2.956,
+    "tools": 4.587,
+    "embed": 1.81,
+    "search": 0.02,
+    "rerank": 2.756,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Якою має бути зарплата заброньованого працівника критично важливого підприємства?",
+   "status": "answered",
+   "ttfb_s": 0.01,
+   "ttft_s": 14.648,
+   "e2e_s": 16.018,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 16345,
+   "output_tokens": 793,
+   "cost_usd": 0.001191,
+   "stages": {
+    "model": 8.192,
+    "tools": 7.815,
+    "embed": 2.631,
+    "search": 0.035,
+    "rerank": 5.146,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Який строк дії відстрочки вказувати в нових посвідченнях при переоформленні бронювання?",
+   "status": "answered",
+   "ttfb_s": 0.005,
+   "ttft_s": 12.935,
+   "e2e_s": 13.012,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 17192,
+   "output_tokens": 415,
+   "cost_usd": 0.00112,
+   "stages": {
+    "model": 6.753,
+    "tools": 6.248,
+    "embed": 0.755,
+    "search": 0.029,
+    "rerank": 5.462,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Які протоколи передачі даних згадано у вакансії Python Developer (IOT) від Eleven?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 2.883,
+   "e2e_s": 3.173,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7374,
+   "output_tokens": 83,
+   "cost_usd": 0.000336,
+   "stages": {
+    "model": 2.016,
+    "tools": 1.142,
+    "embed": 0.364,
+    "search": 0.013,
+    "rerank": 0.763,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "What anti-bot measures should Meta Sistem's Python web crawling specialist handle?",
+   "status": "answered",
+   "ttfb_s": 0.01,
+   "ttft_s": 4.417,
+   "e2e_s": 4.712,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 6527,
+   "output_tokens": 271,
+   "cost_usd": 0.000326,
+   "stages": {
+    "model": 3.47,
+    "tools": 1.228,
+    "embed": 0.679,
+    "search": 0.009,
+    "rerank": 0.539,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Які брокери повідомлень використовує Senior Python Backend Developer у Performa HR-agency?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 4.687,
+   "e2e_s": 5.15,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7204,
+   "output_tokens": 110,
+   "cost_usd": 0.000329,
+   "stages": {
+    "model": 2.059,
+    "tools": 3.083,
+    "embed": 1.966,
+    "search": 0.012,
+    "rerank": 1.104,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "What is the maximum salary for Keymakr's Junior Python Software Engineer?",
+   "status": "answered",
+   "ttfb_s": 0.004,
+   "ttft_s": 2.959,
+   "e2e_s": 3.126,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 6968,
+   "output_tokens": 60,
+   "cost_usd": 0.000275,
+   "stages": {
+    "model": 1.995,
+    "tools": 1.121,
+    "embed": 0.337,
+    "search": 0.013,
+    "rerank": 0.769,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "What English level does Proxet require for the Senior Backend Engineer (Python)?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 3.134,
+   "e2e_s": 3.317,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7146,
+   "output_tokens": 68,
+   "cost_usd": 0.000302,
+   "stages": {
+    "model": 1.735,
+    "tools": 1.572,
+    "embed": 0.805,
+    "search": 0.013,
+    "rerank": 0.753,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "У якому часовому поясі працюватиме Agentic Engineer / Technical Lead у Temy?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 3.263,
+   "e2e_s": 3.442,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7787,
+   "output_tokens": 84,
+   "cost_usd": 0.000389,
+   "stages": {
+    "model": 1.859,
+    "tools": 1.573,
+    "embed": 0.601,
+    "search": 0.013,
+    "rerank": 0.957,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Що таке призупинення дії трудового договору?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 5.913,
+   "e2e_s": 6.575,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 7523,
+   "output_tokens": 166,
+   "cost_usd": 0.000398,
+   "stages": {
+    "model": 2.838,
+    "tools": 3.722,
+    "embed": 0.852,
+    "search": 0.014,
+    "rerank": 2.855,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Які види діяльності пропонували додати до переліку Дія Сіті у 2024 році?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 5.976,
+   "e2e_s": 6.635,
+   "steps": 2,
+   "tools": [
+    "search_corpus"
+   ],
+   "input_tokens": 8732,
+   "output_tokens": 393,
+   "cost_usd": 0.00066,
+   "stages": {
+    "model": 3.754,
+    "tools": 2.868,
+    "embed": 0.341,
+    "search": 0.015,
+    "rerank": 2.511,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Як за листом Мінекономіки від 07.08.2026 рахувати середню зарплату для критерію критично важливого підприємства?",
+   "status": "stopped",
+   "ttfb_s": 0.007,
+   "ttft_s": 14.57,
+   "e2e_s": 16.295,
+   "steps": 9,
+   "tools": [
+    "search_corpus",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document",
+    "read_document"
+   ],
+   "input_tokens": 54362,
+   "output_tokens": 864,
+   "cost_usd": 0.001553,
+   "stages": {
+    "model": 13.159,
+    "tools": 3.101,
+    "embed": 0.607,
+    "search": 0.017,
+    "rerank": 2.473,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Скільки вакансій із Django було в базі у 2019 році і скільки у 2026 році?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 2.196,
+   "e2e_s": 2.453,
+   "steps": 2,
+   "tools": [
+    "posting_stats"
+   ],
+   "input_tokens": 5828,
+   "output_tokens": 72,
+   "cost_usd": 9.5e-05,
+   "stages": {
+    "model": 2.287,
+    "tools": 0.151,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Скільки вакансій 2025–2026 років у базі підходять кандидату з англійською B1 і не більше ніж роком досвіду?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 4.478,
+   "e2e_s": 4.894,
+   "steps": 2,
+   "tools": [
+    "find_postings"
+   ],
+   "input_tokens": 7259,
+   "output_tokens": 374,
+   "cost_usd": 0.000463,
+   "stages": {
+    "model": 4.872,
+    "tools": 0.013,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "How many postings in the database mention FastAPI in 2019 and in 2026?",
+   "status": "answered",
+   "ttfb_s": 0.004,
+   "ttft_s": 2.106,
+   "e2e_s": 2.348,
+   "steps": 2,
+   "tools": [
+    "posting_stats"
+   ],
+   "input_tokens": 5814,
+   "output_tokens": 67,
+   "cost_usd": 9.2e-05,
+   "stages": {
+    "model": 2.174,
+    "tools": 0.165,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Скільки вакансій 2026 року в базі пропонують повністю віддалену роботу?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 1.518,
+   "e2e_s": 1.728,
+   "steps": 2,
+   "tools": [
+    "posting_stats"
+   ],
+   "input_tokens": 5635,
+   "output_tokens": 62,
+   "cost_usd": 8.8e-05,
+   "stages": {
+    "model": 1.713,
+    "tools": 0.004,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Привіт! Що ти вмієш?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 0.718,
+   "e2e_s": 1.57,
+   "steps": 1,
+   "tools": [],
+   "input_tokens": 2719,
+   "output_tokens": 116,
+   "cost_usd": 8.5e-05,
+   "stages": {
+    "model": 1.56,
+    "tools": 0.0,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Якщо зарплата $3500 на місяць, скільки це за рік?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 0.886,
+   "e2e_s": 0.915,
+   "steps": 1,
+   "tools": [],
+   "input_tokens": 2728,
+   "output_tokens": 39,
+   "cost_usd": 4.7e-05,
+   "stages": {
+    "model": 0.906,
+    "tools": 0.0,
+    "embed": 0.0,
+    "search": 0.0,
+    "rerank": 0.0,
+    "guard": 0.001
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "How much does Luxoft pay a Rust developer?",
+   "status": "answered",
+   "ttfb_s": 0.007,
+   "ttft_s": 7.787,
+   "e2e_s": 8.225,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 13651,
+   "output_tokens": 205,
+   "cost_usd": 0.000447,
+   "stages": {
+    "model": 4.783,
+    "tools": 3.427,
+    "embed": 0.371,
+    "search": 0.05,
+    "rerank": 3.004,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  },
+  {
+   "question": "Яка мінімальна заробітна плата в Україні у 2027 році?",
+   "status": "answered",
+   "ttfb_s": 0.008,
+   "ttft_s": 13.267,
+   "e2e_s": 13.369,
+   "steps": 3,
+   "tools": [
+    "search_corpus",
+    "search_corpus"
+   ],
+   "input_tokens": 18537,
+   "output_tokens": 489,
+   "cost_usd": 0.001246,
+   "stages": {
+    "model": 7.551,
+    "tools": 5.806,
+    "embed": 0.816,
+    "search": 0.03,
+    "rerank": 4.957,
+    "guard": 0.0
+   },
+   "pass": 3,
+   "cold": false
+  }
+ ]
+}

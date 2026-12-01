@@ -1,0 +1,37 @@
+# The service (homework 4): `docker compose up`, or `make serve` without Docker. The agent it
+# serves is configured in agent.yaml, its search in rag.yaml. Keys are in .env:
+# SERVICE_API_KEYS ("key:user,key:user"), OPENROUTER_API_KEY, REDIS_URL, ALERT_WEBHOOK_URL.
+
+rate_limit:          # per API key, a fixed window counted in Redis (INCR and EXPIRE in one MULTI)
+  requests: 20
+  window_s: 60
+
+budget:              # per API key and UTC day, in Redis; over it, 429 until midnight
+  usd: 0.50
+  tokens: 1000000
+
+cache:               # answers in Redis; service/cache.py says what goes into the key
+  ttl_s: 3600
+  stale_ttl_s: 604800  # a week: what the degraded mode can still serve when the models are down
+
+conversations:       # history, pending actions and the PII vault, in Redis
+  ttl_s: 86400
+
+jobs:                # POST /v1/jobs: several questions in the background
+  max_questions: 20
+  ttl_s: 86400
+
+guardrails:
+  max_question_chars: 2000
+  block_injection: true   # a question that reads like a prompt injection gets a 400
+
+degrade:             # every model failed and nothing is cached: 503 with Retry-After
+  retry_after_s: 30
+
+alerts:              # service/observability.py, README.md "Alerts"
+  window_s: 300
+  failover_share: 0.2      # model calls that failed over to the fallback
+  failover_min_calls: 5
+  budget_share: 0.8        # of a key's daily budget
+  dont_know_share: 0.5     # answers that say the documents don't have it
+  dont_know_min: 10

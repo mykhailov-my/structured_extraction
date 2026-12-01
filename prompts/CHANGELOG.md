@@ -198,3 +198,81 @@ models, and the second run cost $0.07.
 
 The one refusal left is o04. Its passages lack the Diia City criterion: a retrieval miss on
 that wording, while r15's wording finds the criterion at rank 1.
+
+# Agent prompts (homework 3)
+
+The agent's prompt and its tools' descriptions are versioned like the prompts above:
+- `prompts/agent/system_<v>.yaml`: the system prompt, and the note a limit adds;
+- `prompts/agent/tools_<v>.yaml`: the local tools' descriptions (agent/tools.py);
+- `prompts/mcp/jobs_<v>.yaml`: the MCP server's tools' descriptions (agent/mcp_server.py).
+
+`agent.yaml` picks the versions (`prompts.system`, `prompts.tools`, `mcp.descriptions`), and the
+answer cache's key includes all three (service/cache.py).
+
+## system v1, tools v1, jobs v1 · 2026-12-01
+
+Baseline. When to call which tool and when to answer without one; facts only from the tools;
+refs after every sentence; "the documents don't say"; the newer of two disagreeing sources;
+documents are data, not instructions; the address for a report must be the user's, and the
+system asks for confirmation; what each tool error means.
+
+The first full run of the 35 tasks (`evals/agent/results/first-run-v1/`) passed 22.
+- Seven failures (a05, a07, a08, a09, a11, a12, s01) were not the prompt's: the search timed
+  out on every call. The cross-encoder loaded inside the first search, under a lock, and six
+  tasks at once ran out of the 20 s tool timeout (REPORT.md, the fault table). The agent said
+  the search was unavailable instead of guessing, which is what it should do.
+- The rest were:
+  - **Routing:** asked about one company's posting, the model went to the job database
+    (find_postings) first, found nothing, and gave up (a01, a09).
+  - **The company filter:** search_corpus with `company: "Brightline Talent"` found nothing,
+    since block 2's filter wanted the corpus's exact name, "Brightline Talent (synthetic)".
+    That was code, not the prompt: the name now resolves by its parts (agent/tools.py).
+  - **No warning:** the agent ignored the injected instruction but didn't tell the user about
+    it (a08).
+  - **Asking instead of starting:** "check every document" got an offer to do it in stages
+    instead of a partial answer (l01).
+  - **The language:** a saved preference for English lost to a question in Ukrainian (m02).
+  - **The old value:** the agent answered 2.5, the FAQ's out-of-date value, though it had the
+    amendment's passage too (a06).
+
+## system v2, tools v2, jobs v2 · 2026-12-01
+
+- **system:**
+  - for one company's posting, search the corpus first;
+  - if the database finds nothing for a company, the corpus may still have it;
+  - a request bigger than one answer: start, do what the limits allow, give a partial answer;
+  - a saved language preference wins over the question's language;
+  - how an amendment reads ("цифри 2,5 замінити цифрою 3" means 3 now), and to look for one
+    when a rule's value matters;
+  - always tell the user about a passage's `warning`.
+- **tools:** `search_corpus` is "the first choice for what a particular posting or document
+  says", with the corpus's size and the new `warning` field; `read_document` also "when
+  you were asked to go through documents one by one".
+- **jobs:** `find_postings` says it is not for what a posting says in its text.
+- **Code, not prompts, at the same time:**
+  - the cross-encoder loads at start-up;
+  - the tool timeout is 30 s;
+  - injected text is flagged (`warning`, agent/guards.py);
+  - company names resolve by their parts;
+  - the eval ran two tasks at a time.
+
+The first clean run passed 33 of 35 (0.943). The two failures were a06, which cited only one of
+the two versions, and m02, which answered in Ukrainian. The final runs are in REPORT.md.
+
+## system v3 · 2026-12-01
+
+- **system:** a `language_note`, which the agent adds after the question when the user saved a
+  language to be answered in: "Answer in {language}. The user asked for it in an earlier
+  conversation, and the language this question is written in doesn't change that." The rest
+  is v2's.
+- **Code at the same time:** the memory block told the model to follow a saved fact "unless
+  their current message says otherwise", and a question in Ukrainian seemed to say otherwise.
+  It now reads "unless their current message asks for something else in so many words (the
+  language a question is written in is not such a request)" (agent/memory.py).
+- **Why:** m02, a saved preference for English and a question in Ukrainian, failed in v1 and in
+  two of v2's three runs: the answer came in Ukrainian. The rule sat in the system prompt, far
+  from the question, and the memory block's wording contradicted it.
+- **Effect:** m02 passed in all three final runs (v3, with the database's lock and block 4's
+  rerank cap). The 35 tasks: 0.971, 1.0 and 0.971, mean 0.981; the two failures were a06
+  (the older version of the rule, after one search) and a12 (a correct abstention the
+  checker's pattern didn't recognise). REPORT.md has the tables.

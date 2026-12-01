@@ -40,6 +40,14 @@ def main(argv: list[str] | None = None) -> int:
         from rag.cli import main as rag_main
 
         return rag_main(argv[1:])
+    if argv[:1] == ["agent"]:  # homework 3: the agent, its MCP server and its evals
+        from agent.cli import main as agent_main
+
+        return agent_main(argv[1:])
+    if argv[:1] == ["service"]:  # homework 4: the API and its benchmark
+        from service.cli import main as service_main
+
+        return service_main(argv[1:])
     args = parser.parse_args(argv)
     if args.command is None:
         args = parser.parse_args([*argv, "run"])

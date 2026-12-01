@@ -1,10 +1,11 @@
 # Everything runs through uv, which installs Python 3.12 and the locked dependencies on first use.
 
 .DEFAULT_GOAL := help
-.PHONY: help setup models data archive postings label run eval check rag retrieval ask test lint format
+.PHONY: help setup models data archive postings label run eval check rag retrieval ask agent agent-eval mcp serve bench docker test lint format
+REDIS_URL ?= memory://
 
 help: ## List the targets
-	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-11s %s\n", $$1, $$2}'
 
 setup: ## Install dependencies and create .env from .env.example
 	uv sync
@@ -44,6 +45,24 @@ retrieval: ## Homework 2 without a key: ingestion and retrieval from the committ
 
 ask: ## Ask the corpus: make ask Q="Чи є віддалена робота в Proxet?"
 	uv run python main.py rag ask "$(Q)"
+
+agent: ## Homework 3: talk to the agent; its MCP server starts with it
+	uv run python main.py agent chat
+
+agent-eval: ## Homework 3: the agent's 35 tasks, 3 runs, against agent.yaml's thresholds
+	uv run python main.py agent eval --runs 3 --concurrency 2
+
+mcp: ## Homework 3: the jobs MCP server alone, over HTTP on :8765, for other MCP clients
+	uv run python main.py agent mcp --http 8765
+
+serve: ## Homework 4: the API on :8000, Redis in process (or: docker compose up)
+	REDIS_URL=$(REDIS_URL) uv run uvicorn service.app:app --port 8000
+
+bench: ## Homework 4: the latency and cost benchmark (TTFT, p50/p99, stages)
+	uv run python main.py service bench
+
+docker: ## Homework 4: the API and Redis in Docker
+	docker compose up --build
 
 test: ## Unit tests (offline)
 	uv run pytest -q

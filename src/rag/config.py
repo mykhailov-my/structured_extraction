@@ -38,6 +38,7 @@ class Search(_Strict):
     rrf_k: int
     k: int
     context: bool  # search and show the chunks' contexts (rag/context.py)
+    rerank_tokens: int | None = None  # the cross-encoder reads this much of each passage
 
 
 class Answer(_Strict):

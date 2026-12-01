@@ -26,3 +26,6 @@ data/postings/
 
 # Left behind by an interrupted write
 results/**/*.tmp
+
+# The agent's memory, outbox and traces (data/agent/): local state, not data
+data/agent/

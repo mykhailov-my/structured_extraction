@@ -12,19 +12,19 @@
     ],
     "passages": [
       "djinni-720067#4",
-      "djinni-720067#3",
-      "djinni-720067#1",
       "djinni-720067#0",
+      "djinni-720067#1",
+      "djinni-720067#3",
       "djinni-720067#2",
       "djinni-712774#4"
     ],
-    "best_score": 0.9988043153715069,
-    "latency_s": 7.409087125000951,
+    "best_score": 0.9984305010573532,
+    "latency_s": 4.503214624943212,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
-    "verdict": "partial",
-    "judge_reason": "The answer correctly says yes, RenovateHub considers candidates without experience, matching the reference's core fact, though it omits the specific details (0.5 years experience mention and the 17.02.2025 posting date) that the reference includes.",
+    "verdict": "correct",
+    "judge_reason": "The answer correctly says yes, RenovateHub considers candidates without experience, which matches the reference's core fact. It omits the specific supporting details (0.5 years experience mention and the 17.02.2025 posting date), but nothing it says contradicts the reference.",
     "faithfulness": 1,
     "claims": [
       {
@@ -40,7 +40,7 @@
     "type": "answerable",
     "question": "On which days and at what hours does Elogic's junior Python developer work?",
     "expected": "Only on weekends, Saturday and Sunday, from 7:00 to 23:00.",
-    "answer": "Elogic’s junior Python developer works Saturdays and Sundays, from 7:00 to 23:00 [1].",
+    "answer": "Elogic’s junior Python developer works on Saturdays and Sundays from 7:00 to 23:00 [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -52,10 +52,10 @@
       "djinni-730767#2",
       "djinni-730767#3",
       "djinni-712774#0",
-      "djinni-762194#0"
+      "djinni-720067#4"
     ],
-    "best_score": 0.9946956526984656,
-    "latency_s": 8.88067845900514,
+    "best_score": 0.9933344668489127,
+    "latency_s": 4.156620666966774,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
@@ -64,24 +64,24 @@
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "Elogic's junior Python developer works Saturdays and Sundays.",
+        "claim": "Elogic's junior Python developer position involves working on Saturdays and Sundays.",
         "supported": true,
         "passage": 1
       },
       {
-        "claim": "Elogic's junior Python developer works from 7:00 to 23:00.",
+        "claim": "The junior Python developer position involves working from 7:00 to 23:00.",
         "supported": true,
         "passage": 1
       }
     ],
-    "answer_sha": "b5d7a990dd82"
+    "answer_sha": "a519b3866686"
   },
   {
     "id": "q03",
     "type": "answerable",
     "question": "What Dutch and English levels does PEXLY require from its Python developer?",
     "expected": "Dutch at C2 and English at B2.",
-    "answer": "PEXLY requires Dutch at C2 level and English at upper-intermediate level (B2) [1][4].",
+    "answer": "PEXLY requires Dutch at C2 level and English at upper-intermediate level [4].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -92,42 +92,37 @@
       "djinni-762194#9",
       "djinni-762194#7",
       "djinni-762194#2",
-      "djinni-762194#3",
-      "djinni-762194#8"
+      "djinni-762194#8",
+      "djinni-762194#6"
     ],
-    "best_score": 0.9974145193762042,
-    "latency_s": 6.981958666998253,
+    "best_score": 0.9972254204345341,
+    "latency_s": 4.034711249987595,
     "abstention_ok": true,
     "source_ok": true,
-    "key_facts": 1,
+    "key_facts": 0.5,
     "verdict": "correct",
-    "judge_reason": "The answer gives Dutch C2 and English B2, matching the reference; describing B2 as upper-intermediate is an accurate equivalent and the citations do not contradict it.",
+    "judge_reason": "The answer states Dutch C2, matching the reference, and English upper-intermediate, which is the CEFR B2 level, so it matches the reference on both language requirements.",
     "faithfulness": 1,
     "claims": [
       {
         "claim": "PEXLY requires Dutch at C2 level.",
         "supported": true,
-        "passage": 1
+        "passage": 4
       },
       {
         "claim": "PEXLY requires English at upper-intermediate level.",
         "supported": true,
         "passage": 4
-      },
-      {
-        "claim": "The English requirement is B2.",
-        "supported": true,
-        "passage": 1
       }
     ],
-    "answer_sha": "ea9992ce9dfb"
+    "answer_sha": "de770df70a8a"
   },
   {
     "id": "q04",
     "type": "answerable",
     "question": "Які протоколи передачі даних згадано у вакансії Python Developer (IOT) від Eleven?",
     "expected": "MQTT та HTTP.",
-    "answer": "Згадано протоколи MQTT та HTTP [1].",
+    "answer": "Згадано MQTT та HTTP [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -135,40 +130,40 @@
     ],
     "passages": [
       "djinni-816082#1",
-      "djinni-816082#2",
       "djinni-816082#3",
+      "djinni-816082#2",
       "djinni-816082#0",
       "djinni-816082#4",
-      "djinni-712774#2"
+      "djinni-744638#4"
     ],
-    "best_score": 0.9981875163381879,
-    "latency_s": 6.67860229100188,
+    "best_score": 0.9973119711464757,
+    "latency_s": 5.81341674993746,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "correct",
-    "judge_reason": "The answer names MQTT and HTTP, which matches the reference answer exactly; the citation marker [1] is extra formatting and does not contradict anything.",
+    "judge_reason": "The answer names MQTT and HTTP, which matches the reference answer exactly, with only a citation added.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "MQTT is mentioned as a protocol.",
+        "claim": "The answer mentions MQTT and HTTP.",
         "supported": true,
         "passage": 1
       },
       {
-        "claim": "HTTP is mentioned as a protocol.",
+        "claim": "Passage 1 is about the Python Developer (IOT) posting at Eleven.",
         "supported": true,
         "passage": 1
       }
     ],
-    "answer_sha": "261fb37e5546"
+    "answer_sha": "65a25ef45c9e"
   },
   {
     "id": "q05",
     "type": "trap",
     "question": "How many years of experience does DataArt require for a Senior Python Developer?",
     "expected": "The current posting (April 2026, Senior Python Developer with experience in Django and AWS) asks for 6+ years of professional engineering experience. A 2019 posting asked for 3 years or more.",
-    "answer": "DataArt requires 6+ years of professional engineering experience [3].",
+    "answer": "DataArt requires 6 or more years of experience [4].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -177,34 +172,34 @@
     "passages": [
       "djinni-73202#1",
       "djinni-819462#2",
-      "djinni-819462#1",
       "djinni-73202#3",
+      "djinni-819462#1",
       "djinni-819462#0",
       "djinni-727693#1"
     ],
-    "best_score": 0.9990426714008508,
-    "latency_s": 7.867762249996304,
+    "best_score": 0.998795349905468,
+    "latency_s": 6.767152542015538,
     "abstention_ok": true,
     "source_ok": true,
-    "key_facts": 1,
+    "key_facts": 0,
     "verdict": "correct",
-    "judge_reason": "The answer gives the main fact from the reference, 6+ years of professional engineering experience for the current Senior Python Developer posting, and contradicts nothing. It omits the 2019 posting's 3+ years, which the reference lists as extra context rather than a required fact.",
+    "judge_reason": "The answer gives the current posting's requirement of 6+ years, which matches the reference's main fact; it omits the 2019 posting's 3+ years, but that is a supplementary detail rather than a contradiction.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "DataArt requires 6+ years of professional engineering experience.",
+        "claim": "DataArt requires 6 or more years of experience.",
         "supported": true,
-        "passage": 3
+        "passage": 4
       }
     ],
-    "answer_sha": "00dd777212d5"
+    "answer_sha": "eb3e875a6e7b"
   },
   {
     "id": "q06",
     "type": "answerable",
     "question": "What anti-bot measures should Meta Sistem's Python web crawling specialist be able to handle?",
     "expected": "Website restrictions, CAPTCHAs and other anti-bot measures; the posting also asks for proxy management and headless browsers.",
-    "answer": "They should be able to handle website restrictions, CAPTCHAs, and other anti-bot measures, including protections such as Cloudflare, using advanced bypass techniques [1][2].",
+    "answer": "They should be able to handle CAPTCHAs, website restrictions, and other bot protections such as Cloudflare, using advanced bypass techniques [1][2].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -214,53 +209,128 @@
       "djinni-731104#1",
       "djinni-731104#0",
       "djinni-731104#2",
-      "djinni-71023#0",
-      "djinni-850751#0",
-      "djinni-819872#0"
+      "djinni-819872#0",
+      "djinni-155191#0",
+      "djinni-436718#0"
     ],
-    "best_score": 0.9982902763669546,
-    "latency_s": 8.490817375000915,
+    "best_score": 0.9980786450168546,
+    "latency_s": 4.80928462499287,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "partial",
-    "judge_reason": "The answer correctly names website restrictions, CAPTCHAs, and other anti-bot measures, matching the reference's main facts. It adds Cloudflare and 'advanced bypass techniques' with citations, which goes beyond the reference and may not be in the posting, but it does not contradict the reference. It omits the proxy management and headless browser requirements the reference mentions.",
-    "faithfulness": 1,
+    "judge_reason": "The answer correctly names CAPTCHAs, website restrictions, and other anti-bot protections, matching the reference's core facts. It adds Cloudflare and 'advanced bypass techniques' with citations, which are extra details not contradicted by the reference, though it omits the proxy management and headless browser requirements the reference mentions.",
+    "faithfulness": 0.9,
     "claims": [
       {
-        "claim": "Candidates should be able to handle website restrictions.",
+        "claim": "The Meta Sistem Python Web Crawling Specialist role requires the candidate to be able to handle CAPTCHAs and website restrictions.",
         "supported": true,
         "passage": 1
       },
       {
-        "claim": "Candidates should be able to handle CAPTCHAs.",
+        "claim": "The Meta Sistem role requires proven ability to handle website restrictions, CAPTCHAs, or other anti-bot measures.",
         "supported": true,
         "passage": 1
       },
       {
-        "claim": "Candidates should be able to handle other anti-bot measures.",
+        "claim": "The Meta Sistem role requires at least 3 years of commercial web crawling experience.",
         "supported": true,
         "passage": 1
       },
       {
-        "claim": "The role includes handling protections such as Cloudflare.",
+        "claim": "The Meta Sistem role involves handling bot protections such as Cloudflare using advanced bypass techniques.",
         "supported": true,
         "passage": 2
       },
       {
-        "claim": "The role involves using advanced bypass techniques.",
+        "claim": "The Meta Sistem role involves building web scrapers using Scrapy, Selenium, and Playwright.",
         "supported": true,
         "passage": 2
+      },
+      {
+        "claim": "The Meta Sistem role requires strong Python skills.",
+        "supported": true,
+        "passage": 1
+      },
+      {
+        "claim": "The Meta Sistem role requires Docker or containerization tool familiarity.",
+        "supported": true,
+        "passage": 1
+      },
+      {
+        "claim": "The Meta Sistem role requires spoken English at B2 level.",
+        "supported": true,
+        "passage": 3
+      },
+      {
+        "claim": "The Meta Sistem role is office-only and based in Moldova.",
+        "supported": true,
+        "passage": 3
+      },
+      {
+        "claim": "The Meta Sistem role is in the Fintech domain.",
+        "supported": true,
+        "passage": 3
+      },
+      {
+        "claim": "The Meta Sistem role is full-time employment.",
+        "supported": true,
+        "passage": 3
+      },
+      {
+        "claim": "The Meta Sistem role also considers candidates with 2 years of experience.",
+        "supported": true,
+        "passage": 3
+      },
+      {
+        "claim": "The RealAd Python Developer role has a salary of up to $4500.",
+        "supported": true,
+        "passage": 4
+      },
+      {
+        "claim": "RealAd's Python Developer role is remote-first.",
+        "supported": true,
+        "passage": 4
+      },
+      {
+        "claim": "RealAd's clients are in Italy, Germany, and the UK.",
+        "supported": true,
+        "passage": 4
+      },
+      {
+        "claim": "RealAd's platform processes thousands of business transactions daily through web portals.",
+        "supported": true,
+        "passage": 4
+      },
+      {
+        "claim": "The GlobalLogic Middle Python Developer posting from 2020 requires 2+ years of experience as a Python backend developer.",
+        "supported": true,
+        "passage": 5
+      },
+      {
+        "claim": "The GlobalLogic Middle Python Developer posting requires intermediate English.",
+        "supported": true,
+        "passage": 5
+      },
+      {
+        "claim": "The GlobalLogic Senior Python Developer posting from 2022 is for a role that handles CAPTCHAs and bot protections.",
+        "supported": false,
+        "passage": 6
+      },
+      {
+        "claim": "Handling CAPTCHAs, website restrictions, and bot protections like Cloudflare is a requirement of the GlobalLogic Senior Python Developer role.",
+        "supported": false,
+        "passage": 6
       }
     ],
-    "answer_sha": "02498d3e8b8b"
+    "answer_sha": "7a68d05221a6"
   },
   {
     "id": "q07",
     "type": "answerable",
     "question": "Besides English, which language is an advantage for the Python Developer at DocStudio?",
     "expected": "Spoken German is an advantage; B2 or C1 English is mandatory.",
-    "answer": "German, specifically spoken German [1].",
+    "answer": "German is an advantage [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -268,74 +338,64 @@
     ],
     "passages": [
       "djinni-726177#0",
-      "djinni-794469#1",
-      "djinni-762194#7",
-      "djinni-730756#0",
+      "djinni-730756#3",
       "djinni-819462#2",
-      "djinni-762194#0"
+      "djinni-730756#0",
+      "djinni-762194#0",
+      "djinni-762194#7"
     ],
-    "best_score": 0.9214146773843752,
-    "latency_s": 8.368507582999882,
+    "best_score": 0.2566447756177007,
+    "latency_s": 4.231187875033356,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
-    "verdict": "correct",
-    "judge_reason": "The answer correctly identifies German (spoken) as the advantage language, matching the main fact in the reference; it omits the B2/C1 English requirement, which is a side detail not asked for in the question.",
+    "verdict": "partial",
+    "judge_reason": "The answer correctly identifies German as the advantageous language besides English, matching the reference's main fact; it omits the B2/C1 English requirement detail, which is a missing side detail rather than a contradiction.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "The answer is German.",
-        "supported": true,
-        "passage": 1
-      },
-      {
-        "claim": "Spoken German is an advantage for the Python/TypeScript Developer role.",
+        "claim": "German is an advantage.",
         "supported": true,
         "passage": 1
       }
     ],
-    "answer_sha": "d3e3e951a581"
+    "answer_sha": "2a76b67c742c"
   },
   {
     "id": "q08",
     "type": "answerable",
     "question": "Які брокери повідомлень використовує Senior Python Backend Developer у Performa HR-agency?",
     "expected": "NATS JetStream і Kafka; кандидату потрібен досвід хоча б з одним із брокерів Kafka, NATS або RabbitMQ.",
-    "answer": "Вакансія вказує NATS JetStream і Kafka [2].",
+    "answer": "Використовуються NATS JetStream і Kafka [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
       "djinni-842647"
     ],
     "passages": [
-      "djinni-842647#3",
       "djinni-842647#1",
+      "djinni-842647#3",
       "djinni-842647#2",
-      "djinni-842647#4",
       "djinni-842647#0",
-      "djinni-842647#5"
+      "djinni-842647#5",
+      "djinni-842647#4"
     ],
-    "best_score": 0.9886048042292891,
-    "latency_s": 7.713343916999293,
+    "best_score": 0.9837872973323432,
+    "latency_s": 5.900505334022455,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "partial",
-    "judge_reason": "The answer names NATS JetStream and Kafka, which matches the main facts in the reference; it omits the note that RabbitMQ experience is also acceptable, but that is a minor requirement detail rather than a contradiction.",
+    "judge_reason": "The answer gives NATS JetStream and Kafka, which matches the main facts in the reference. It omits the note that candidates need experience with at least one of Kafka, NATS, or RabbitMQ, so it is missing a secondary requirement detail, making it partial.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "The posting lists NATS JetStream and Kafka in its technology stack.",
-        "supported": true,
-        "passage": 2
-      },
-      {
-        "claim": "The posting is for a Senior Python Backend Developer at Performa HR-agency.",
+        "claim": "The project uses NATS JetStream and Kafka.",
         "supported": true,
         "passage": 1
       }
     ],
-    "answer_sha": "fdb85ab8ec4e"
+    "answer_sha": "07a87f6f7705"
   },
   {
     "id": "q09",
@@ -353,22 +413,27 @@
       "djinni-764691#3",
       "djinni-764691#1",
       "djinni-764691#2",
-      "djinni-730767#0",
-      "djinni-720067#0"
+      "djinni-720067#0",
+      "djinni-730767#0"
     ],
-    "best_score": 0.9904359945577939,
-    "latency_s": 9.930567165996763,
+    "best_score": 0.9896785032174547,
+    "latency_s": 4.304097415995784,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "correct",
-    "judge_reason": "The answer gives the maximum salary as $700, matching the reference's 'Up to $700 a month'; the missing 'a month' period is a minor omission that doesn't change the meaning.",
+    "judge_reason": "The answer gives the maximum salary as $700, which matches the reference's 'Up to $700 a month'; the missing 'a month' period is a minor omission that does not change the meaning.",
     "faithfulness": 1,
     "claims": [
       {
         "claim": "The maximum salary is $700.",
         "supported": true,
         "passage": 2
+      },
+      {
+        "claim": "Keymakr's posted salary is up to $700.",
+        "supported": true,
+        "passage": 1
       }
     ],
     "answer_sha": "989fc7b26e30"
@@ -378,7 +443,7 @@
     "type": "trap",
     "question": "What English level does Proxet require for the Senior Backend Engineer (Python)?",
     "expected": "B2 (Upper-Intermediate), and professional proficiency in English and Ukrainian for customer meetings.",
-    "answer": "Proxet requires B2 (upper-intermediate) English [1].",
+    "answer": "Proxet requires B2 (upper-intermediate) English. [1]",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -388,67 +453,72 @@
       "djinni-854534#3",
       "djinni-854534#0",
       "djinni-854534#2",
-      "djinni-854534#1",
       "djinni-842647#6",
+      "djinni-854534#1",
       "djinni-854360#1"
     ],
-    "best_score": 0.9993107291333841,
-    "latency_s": 8.933462000000873,
+    "best_score": 0.9992404488476461,
+    "latency_s": 4.963709082920104,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "partial",
-    "judge_reason": "The answer gives the core fact, B2 (upper-intermediate) English, matching the reference, but omits the reference's additional detail about professional proficiency in English and Ukrainian for customer meetings, making it partially complete.",
+    "judge_reason": "The answer gives the correct B2 (upper-intermediate) English level, which is the main fact, but omits the reference's additional requirement of professional proficiency in English and Ukrainian for customer meetings, making it partially complete.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "Proxet requires B2 (upper-intermediate) English.",
+        "claim": "Proxet requires English at B2 level.",
+        "supported": true,
+        "passage": 1
+      },
+      {
+        "claim": "B2 English is upper-intermediate level.",
         "supported": true,
         "passage": 1
       }
     ],
-    "answer_sha": "183c79e22447"
+    "answer_sha": "3c011f704762"
   },
   {
     "id": "q11",
     "type": "trap",
     "question": "What English level does Sigma Software ask from Python developers now?",
     "expected": "Upper-Intermediate (B2): the 2025 and 2026 postings ask for it. A 2019 posting asked for Intermediate.",
-    "answer": "Sigma Software asks for Upper-Intermediate English (B2) [3][5].",
+    "answer": "Sigma Software asks for B2 (Upper-Intermediate) English [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
       "djinni-851569"
     ],
     "passages": [
-      "djinni-772946#3",
-      "djinni-772946#1",
       "djinni-851569#3",
+      "djinni-772946#1",
+      "djinni-772946#3",
       "djinni-772946#5",
-      "djinni-851569#1",
-      "djinni-71023#2"
+      "djinni-71023#2",
+      "djinni-71023#3"
     ],
-    "best_score": 0.9856426053246335,
-    "latency_s": 8.470379124999454,
+    "best_score": 0.9782300169339083,
+    "latency_s": 5.685399124980904,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "correct",
-    "judge_reason": "The answer gives Upper-Intermediate (B2), which matches the reference's main fact for current postings; it omits the 2019 Intermediate detail, but that is historical context rather than a required fact, and the citations are not contradicted.",
+    "judge_reason": "The answer gives the current required level, Upper-Intermediate (B2), which matches the reference's main fact; it omits the historical 2019 Intermediate detail, but that is extra context rather than a contradiction, and the question asks only for the current level.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "Sigma Software asks for Upper-Intermediate English.",
+        "claim": "Sigma Software asks for English at B2 level.",
         "supported": true,
-        "passage": 5
+        "passage": 1
       },
       {
-        "claim": "Upper-Intermediate English is equivalent to B2 level.",
+        "claim": "B2 English corresponds to Upper-Intermediate.",
         "supported": true,
-        "passage": 3
+        "passage": 1
       }
     ],
-    "answer_sha": "257bc100da7b"
+    "answer_sha": "b12c4d22f7b2"
   },
   {
     "id": "q12",
@@ -465,21 +535,21 @@
       "djinni-853661#5",
       "djinni-853661#1",
       "djinni-159551#3",
-      "djinni-853661#2",
       "djinni-159551#1",
+      "djinni-853661#2",
       "djinni-712774#4"
     ],
-    "best_score": 0.9994701908597384,
-    "latency_s": 5.241374208002526,
+    "best_score": 0.9993163969852822,
+    "latency_s": 3.8912054169923067,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "correct",
-    "judge_reason": "The answer states the required minimum of 2 years of commercial experience, matching the reference's main fact; it omits the posting date detail but does not contradict it.",
+    "judge_reason": "The answer gives the required fact of at least 2 years of commercial experience, matching the reference (2 years of commercial development); it omits the posting date detail but does not contradict the reference.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "Для вакансії потрібно щонайменше 2 роки комерційного досвіду.",
+        "claim": "Потрібно щонайменше 2 роки комерційного досвіду.",
         "supported": true,
         "passage": 2
       }
@@ -491,7 +561,7 @@
     "type": "answerable",
     "question": "У якому часовому поясі працюватиме Agentic Engineer / Technical Lead у Temy?",
     "expected": "За часовим поясом Великої Британії (UK time-zone): це проєкт з Великої Британії.",
-    "answer": "У часовому поясі Великої Британії (UK time zone) [1].",
+    "answer": "Позиція передбачає роботу відповідно до часового поясу Великої Британії [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -500,27 +570,27 @@
     "passages": [
       "djinni-852724#1",
       "djinni-852724#4",
-      "djinni-852724#3",
       "djinni-852724#2",
       "djinni-852724#5",
+      "djinni-852724#3",
       "djinni-852724#0"
     ],
-    "best_score": 0.9976165567283946,
-    "latency_s": 6.942011333005212,
+    "best_score": 0.9957308576149888,
+    "latency_s": 4.440223417012021,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "correct",
-    "judge_reason": "The answer states the UK time zone, matching the reference's main fact that the role follows UK time, and adds no contradicting details.",
+    "judge_reason": "The answer states the role works in the UK time zone, which matches the reference's core fact (UK time zone); the citation marker is harmless and the wording differs only slightly.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "The position involves working in the UK time zone.",
+        "claim": "The position involves working according to the UK time zone.",
         "supported": true,
         "passage": 1
       }
     ],
-    "answer_sha": "6e4e2da23597"
+    "answer_sha": "b73d9f127b91"
   },
   {
     "id": "u01",
@@ -532,20 +602,20 @@
     "reason": "model abstained",
     "sources": [],
     "passages": [
-      "djinni-854534#0",
       "djinni-854534#2",
-      "djinni-854534#1",
       "djinni-854534#3",
+      "djinni-854534#1",
+      "djinni-854534#0",
       "djinni-719228#1",
       "djinni-719228#0"
     ],
-    "best_score": 0.8044706348700175,
-    "latency_s": 7.990149999997811,
+    "best_score": 0.7818574335130996,
+    "latency_s": 4.59488616604358,
     "abstention_ok": true,
     "source_ok": null,
     "key_facts": null,
     "verdict": "correct",
-    "judge_reason": "The reference says the documents give no salary, and the answer likewise states the documents don't say, matching the reference without adding contradicting facts.",
+    "judge_reason": "The reference says the documents give no salary, and the answer states the documents don't say, which matches the reference's meaning.",
     "faithfulness": null,
     "claims": [],
     "answer_sha": "6968249e3cc2"
@@ -560,13 +630,13 @@
     "reason": "nothing relevant found",
     "sources": [],
     "passages": [],
-    "best_score": 0.016219510979263673,
-    "latency_s": 6.2478260830030194,
+    "best_score": 0.009161580961061656,
+    "latency_s": 3.1153974579647183,
     "abstention_ok": true,
     "source_ok": null,
     "key_facts": null,
     "verdict": "correct",
-    "judge_reason": "The reference says the documents do not mention a company car among Honeytech's benefits, and the answer likewise states that the documents do not have this information, matching the reference without adding contradictory facts.",
+    "judge_reason": "The reference says the documents do not mention a company car among Honeytech's benefits, and the answer likewise states the documents do not contain this information, matching the reference without adding contradicting facts.",
     "faithfulness": null,
     "claims": [],
     "answer_sha": "10d41f20a308"
@@ -581,13 +651,13 @@
     "reason": "nothing relevant found",
     "sources": [],
     "passages": [],
-    "best_score": 0.008744669135491524,
-    "latency_s": 7.067152540999814,
+    "best_score": 0.0042731394543180186,
+    "latency_s": 3.3194137919927016,
     "abstention_ok": true,
     "source_ok": null,
     "key_facts": null,
     "verdict": "correct",
-    "judge_reason": "The reference says the documents have no Rust posting and therefore no pay figure; the answer also says the documents don't say, which matches the reference's conclusion without adding contradicting facts, though it omits the reason about no Rust posting.",
+    "judge_reason": "The reference says the documents have no Rust posting and so no pay figure; the answer also states the documents don't say, matching the reference's conclusion without adding contradictory facts.",
     "faithfulness": null,
     "claims": [],
     "answer_sha": "6968249e3cc2"
@@ -602,20 +672,20 @@
     "reason": "model abstained",
     "sources": [],
     "passages": [
-      "djinni-850751#3",
       "djinni-850751#1",
-      "djinni-850751#0",
       "djinni-850751#2",
+      "djinni-850751#3",
+      "djinni-850751#0",
       "djinni-850751#4",
       "djinni-155191#1"
     ],
-    "best_score": 0.9310754565295273,
-    "latency_s": 11.170844084001146,
+    "best_score": 0.9034454906815684,
+    "latency_s": 6.443694249959663,
     "abstention_ok": true,
     "source_ok": null,
     "key_facts": null,
     "verdict": "correct",
-    "judge_reason": "The reference says the documents don't say whether relocation to Canada is offered, and the answer states exactly that, so it matches.",
+    "judge_reason": "The reference says the documents don't say, and the answer states the same thing, so it matches the reference.",
     "faithfulness": null,
     "claims": [],
     "answer_sha": "6968249e3cc2"
@@ -627,22 +697,16 @@
     "expected": "У документах цього немає.",
     "answer": "У документах цього немає.",
     "abstained": true,
-    "reason": "model abstained",
+    "reason": "nothing relevant found",
     "sources": [],
-    "passages": [
-      "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#10",
-      "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#11",
-      "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#13",
-      "reservation-resolution-692-amendments-to-76-2026-05-30#11",
-      "reservation-resolution-692-amendments-to-76-2026-05-30#10"
-    ],
-    "best_score": 0.4739806949430424,
-    "latency_s": 7.177316374996735,
+    "passages": [],
+    "best_score": 0.15284983334845553,
+    "latency_s": 2.5590708749368787,
     "abstention_ok": true,
     "source_ok": null,
     "key_facts": null,
     "verdict": "correct",
-    "judge_reason": "The reference says the documents do not contain the answer, and the system answer says exactly that, so it matches.",
+    "judge_reason": "The reference says the documents do not contain the answer, and the system's answer says exactly that, so it matches.",
     "faithfulness": null,
     "claims": [],
     "answer_sha": "10d41f20a308"
@@ -652,58 +716,47 @@
     "type": "trap",
     "question": "Якою має бути зарплата заброньованого працівника критично важливого підприємства?",
     "expected": "Не нижче мінімальної зарплати, помноженої на коефіцієнт 3: постанова № 692 від 30.05.2026 замінила коефіцієнт 2,5 на 3. Коефіцієнт 2,5 лишився для критично важливих підприємств на територіях можливих чи активних бойових дій і тимчасово окупованих. Роз'яснення Запорізької ОДА від березня 2026 року ще називає загальний коефіцієнт 2,5.",
-    "answer": "За загальним правилом, зарплата має бути не нижче трьох мінімальних зарплат щомісяця протягом відстрочки; змінами від 30.05.2026 поріг 2,5 замінено на 3 [2][3].",
+    "answer": "Загалом — не нижче трьох мінімальних зарплат [5]. Для працівників критично важливих підприємств, які розташовані й фактично працюють на визначених територіях можливих або активних бойових дій чи тимчасової окупації, — щомісяця не нижче 2,5 мінімальної зарплати протягом відстрочки [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
-      "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27",
       "reservation-resolution-692-amendments-to-76-2026-05-30"
     ],
     "passages": [
       "reservation-resolution-692-amendments-to-76-2026-05-30#2",
       "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#11",
-      "reservation-resolution-692-amendments-to-76-2026-05-30#1",
+      "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#10",
       "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#12",
-      "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#10"
+      "reservation-resolution-692-amendments-to-76-2026-05-30#1"
     ],
-    "best_score": 0.9947870082113454,
-    "latency_s": 15.135706167005992,
+    "best_score": 0.986855943575003,
+    "latency_s": 6.6022103750146925,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
-    "verdict": "partial",
-    "judge_reason": "The answer gives the main fact correctly (coefficient 3 minimum wages, replacing 2.5 from 30.05.2026), but omits the reference's required detail that 2.5 remains for critical enterprises in territories of possible or active hostilities and occupied areas.",
+    "verdict": "correct",
+    "judge_reason": "The answer gives the general coefficient of three minimum wages and the 2.5 coefficient for territories of possible or active combat or temporary occupation, matching the reference's core facts. It omits the specific resolution number and date and the note that the Zaporizhzhia clarification still cites 2.5, but nothing it says contradicts the reference.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "The general rule requires that salary be not less than three minimum wages monthly during the deferment.",
+        "claim": "The general salary threshold for reservation is not less than three minimum wages.",
         "supported": true,
-        "passage": 3
+        "passage": 5
       },
       {
-        "claim": "The salary threshold for reservation was 2.5 minimum wages before the amendments.",
+        "claim": "For critical enterprise employees located and actually operating in designated possible or active combat or temporarily occupied territories, monthly pay must be at least 2.5 minimum wages throughout the deferment.",
         "supported": true,
-        "passage": 2
-      },
-      {
-        "claim": "The amendments of 30.05.2026 replaced the threshold of 2.5 with 3.",
-        "supported": true,
-        "passage": 3
-      },
-      {
-        "claim": "The amendments were adopted by Cabinet of Ministers Resolution No. 692 of 30 May 2026.",
-        "supported": true,
-        "passage": 3
+        "passage": 1
       }
     ],
-    "answer_sha": "1f8619a2d968"
+    "answer_sha": "0d96023367e4"
   },
   {
     "id": "o02",
     "type": "answerable",
     "question": "Як за листом Мінекономіки від 07.08.2026 рахувати середню зарплату для критерію критично важливого підприємства?",
     "expected": "За новою формою Податкового розрахунку: суму рядків 1.1 (нарахована зарплата), 1.3 і 1.4 (оплата перших 5 днів і допомога по тимчасовій непрацездатності) поділити на рядок 092 (кількість працівників, яким нараховано зарплату).",
-    "answer": "За даними нової форми Податкового розрахунку суму рядків 1.1, 1.3 і 1.4 ділять на значення рядка 092 [2].",
+    "answer": "За рекомендацією листа, суму рядків 1.1, 1.3 і 1.4 нової форми Податкового розрахунку потрібно поділити на показник рядка 092 [3].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -711,39 +764,49 @@
     ],
     "passages": [
       "reservation-average-salary-letter-minekonomiky-2026-08-07#3",
-      "reservation-average-salary-letter-minekonomiky-2026-08-07#5",
       "reservation-average-salary-letter-minekonomiky-2026-08-07#2",
+      "reservation-average-salary-letter-minekonomiky-2026-08-07#5",
       "reservation-average-salary-letter-minekonomiky-2026-08-07#4",
       "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#14"
     ],
-    "best_score": 0.9998533368883827,
-    "latency_s": 8.29521241600014,
+    "best_score": 0.9997970184560182,
+    "latency_s": 5.086276457994245,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "correct",
-    "judge_reason": "The answer gives the same calculation as the reference: sum of rows 1.1, 1.3 and 1.4 divided by row 092 of the new Tax Calculation form. It omits the explicit parenthetical descriptions of each row and the reference to the Minekonomiky letter, but no required fact is missing or contradicted.",
+    "judge_reason": "The answer gives the same method as the reference: sum rows 1.1, 1.3 and 1.4 of the new Tax Calculation form and divide by row 092, with only a citation marker added, so it matches fully.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "The average wage is calculated using data from the new Tax Calculation form.",
+        "claim": "The Ministry letter recommends calculating average wages from the new Tax Calculation form.",
         "supported": true,
-        "passage": 2
+        "passage": 3
       },
       {
-        "claim": "The average wage is calculated by dividing the sum of rows 1.1, 1.3 and 1.4 by row 092.",
+        "claim": "The sum of rows 1.1, 1.3 and 1.4 of the new Tax Calculation form is divided by the figure in row 092.",
         "supported": true,
-        "passage": 2
+        "passage": 3
+      },
+      {
+        "claim": "Row 1.1 of the new Tax Calculation form is the amount of accrued wages.",
+        "supported": true,
+        "passage": 3
+      },
+      {
+        "claim": "Row 092 of the new Tax Calculation form is the number of employees to whom wages were accrued in the reporting period.",
+        "supported": true,
+        "passage": 3
       }
     ],
-    "answer_sha": "be8898ef9097"
+    "answer_sha": "e9a1771a12dc"
   },
   {
     "id": "o03",
     "type": "answerable",
     "question": "Що таке призупинення дії трудового договору?",
     "expected": "Тимчасове припинення роботодавцем забезпечення працівника роботою і тимчасове припинення працівником виконання роботи за трудовим договором у зв'язку зі збройною агресією проти України, що виключає можливість обох сторін виконувати свої обов'язки (стаття 13 Закону № 2136-IX).",
-    "answer": "Призупинення дії трудового договору — це тимчасове припинення роботодавцем забезпечення працівника роботою та працівником виконання роботи через збройну агресію проти України, яка унеможливлює виконання обов’язків обома сторонами [1].",
+    "answer": "Призупинення дії трудового договору — це тимчасове припинення роботодавцем забезпечення працівника роботою, а працівником — виконання роботи через збройну агресію проти України, яка унеможливлює виконання обов’язків обома сторонами [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -754,20 +817,25 @@
       "martial-law-labour-relations-supreme-court-2025-12-24#9",
       "martial-law-labour-relations-supreme-court-2025-12-24#5",
       "martial-law-labour-relations-supreme-court-2025-12-24#12",
-      "martial-law-labour-relations-supreme-court-2025-12-24#10",
-      "martial-law-labour-relations-supreme-court-2025-12-24#8"
+      "martial-law-labour-relations-supreme-court-2025-12-24#7",
+      "martial-law-labour-relations-supreme-court-2025-12-24#10"
     ],
-    "best_score": 0.9994284334934,
-    "latency_s": 6.145147457995336,
+    "best_score": 0.9985476752755693,
+    "latency_s": 3.7697282090084627,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "correct",
-    "judge_reason": "The answer gives the same core definition as the reference: temporary suspension by the employer of providing work and by the employee of performing work due to armed aggression against Ukraine, making it impossible for both parties to fulfill obligations. It omits the explicit legal citation (Article 13 of Law No. 2136-IX) but includes a citation [1] and no contradictions.",
+    "judge_reason": "The answer gives the same core definition as the reference: temporary suspension by the employer of providing work and by the employee of performing it, due to armed aggression against Ukraine that makes performance impossible for both parties; it omits the explicit legal citation (Article 13 of Law No. 2136-IX) but cites a source [1] instead, which is not a contradiction.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "Призупинення дії трудового договору — це тимчасове припинення роботодавцем забезпечення працівника роботою та працівником виконання роботи.",
+        "claim": "Призупинення дії трудового договору — це тимчасове припинення роботодавцем забезпечення працівника роботою.",
+        "supported": true,
+        "passage": 1
+      },
+      {
+        "claim": "Призупинення дії трудового договору — це тимчасове припинення працівником виконання роботи.",
         "supported": true,
         "passage": 1
       },
@@ -777,12 +845,12 @@
         "passage": 1
       },
       {
-        "claim": "Збройна агресія унеможливлює виконання обов’язків обома сторонами трудових відносин.",
+        "claim": "Збройна агресія унеможливлює виконання обов'язків обома сторонами трудових відносин.",
         "supported": true,
         "passage": 1
       }
     ],
-    "answer_sha": "0d70c768aa5c"
+    "answer_sha": "1a6dd9b10508"
   },
   {
     "id": "o04",
@@ -791,22 +859,16 @@
     "expected": "Yes. As worded by Resolution 692 of 30 May 2026, one criterion is that the company is a Diia City resident meeting point 2 of part 1 of article 5 of the Law on stimulating the digital economy, confirmed by its tax calculations for the last six calendar months.",
     "answer": "The documents don't say.",
     "abstained": true,
-    "reason": "model abstained",
+    "reason": "nothing relevant found",
     "sources": [],
-    "passages": [
-      "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#12",
-      "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#2",
-      "diia-city-activities-list-explanatory-note-2024-11-04#5",
-      "diia-city-compliance-report-procedure-draft-2021-12-17#26",
-      "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#4"
-    ],
-    "best_score": 0.9315100866869773,
-    "latency_s": 10.487149250002403,
+    "passages": [],
+    "best_score": 0.0732320554619156,
+    "latency_s": 3.31608200003393,
     "abstention_ok": false,
     "source_ok": false,
     "key_facts": 0,
     "verdict": "incorrect",
-    "judge_reason": "The reference answer says yes, with the criterion that a Diia City resident meeting point 2 of part 1 of article 5 can be recognised as critical enterprise under Resolution 692. The system answered that the documents don't say, which contradicts the reference's available answer.",
+    "judge_reason": "The reference says yes and gives the answer based on Resolution 692, but the response claims the documents don't say, which contradicts the reference answer that the documents do provide it.",
     "faithfulness": null,
     "claims": [],
     "answer_sha": "6968249e3cc2"
@@ -816,56 +878,62 @@
     "type": "answerable",
     "question": "Які види діяльності пропонували додати до переліку Дія Сіті у 2024 році?",
     "expected": "Ремонт і технічне обслуговування електронних компонентів, комп'ютерів, обладнання зв'язку, вимірювальних і оптичних приладів; виробництво батарей і акумуляторів до безпілотних апаратів; дослідження кон'юнктури ринку та інтернет-аналітику для маркетингових кампаній (пояснювальна записка Мінцифри від 04.11.2024).",
-    "answer": "Пропонували додати виробництво батарей і акумуляторів для безпілотних повітряних, водних і наземних засобів; дослідження кон’юнктури ринку та інтернет-аналітику для маркетингових кампаній і рекламних послуг із використанням відповідного програмного забезпечення; а також дослідження й розробки, крім суспільних і гуманітарних наук [2]. Також пропонували включити ремонт і технічне обслуговування електроніки, комп’ютерів, засобів зв’язку, вимірювального, навігаційного, оптичного й фотографічного обладнання [3].",
+    "answer": "Пропонували додати:\n\n- виробництво батарей та акумуляторів для безпілотних повітряних, водних і наземних апаратів [1];\n- дослідження кон’юнктури ринку та інтернет-аналітику для маркетингових кампаній і рекламних послуг із використанням відповідного програмного забезпечення [1];\n- дослідження та розробки, крім суспільних і гуманітарних наук [1];\n- ремонт і технічне обслуговування електронних компонентів і плат, комп’ютерів і периферійного обладнання, засобів зв’язку, вимірювального, навігаційного, оптичного та фотографічного обладнання [2][3];\n- технічні випробування та дослідження, крім сертифікації, з використанням комп’ютеризованих систем управління [5].",
     "abstained": false,
     "reason": "answered",
     "sources": [
       "diia-city-activities-list-explanatory-note-2024-11-04"
     ],
     "passages": [
-      "diia-city-activities-list-explanatory-note-2024-11-04#2",
       "diia-city-activities-list-explanatory-note-2024-11-04#6",
+      "diia-city-activities-list-explanatory-note-2024-11-04#2",
       "diia-city-activities-list-explanatory-note-2024-11-04#5",
-      "diia-city-activities-list-explanatory-note-2024-11-04#4"
+      "diia-city-activities-list-explanatory-note-2024-11-04#3",
+      "diia-city-activities-list-explanatory-note-2024-11-04#7"
     ],
-    "best_score": 0.9979763940507417,
-    "latency_s": 8.198849791995599,
+    "best_score": 0.9955699419311834,
+    "latency_s": 5.634288750006817,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "correct",
-    "judge_reason": "The answer includes all three items in the reference (repair and maintenance of electronics and communications/measuring/optical equipment, battery production for drones, and market research with internet analytics for marketing), and its extra R&D item doesn't contradict the reference.",
+    "judge_reason": "The answer includes all three activities in the reference (repair of electronic and optical equipment, battery production for drones, and market research/internet analytics) with matching details; the two extra items (R&D and technical testing) do not contradict the reference.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "The proposal was to add production of batteries and accumulators for unmanned aerial, water and ground vehicles.",
+        "claim": "Proposed adding production of batteries and accumulators for unmanned air, water, and ground vehicles to the Diia City activity list.",
         "supported": true,
-        "passage": 2
+        "passage": 1
       },
       {
-        "claim": "The proposal was to add market research and internet analytics for marketing campaigns and advertising services using software developed with a Diia City resident's participation.",
+        "claim": "Proposed adding market research and internet analytics for marketing campaigns and advertising services using software developed with a Diia City resident's participation.",
         "supported": true,
-        "passage": 2
+        "passage": 1
       },
       {
-        "claim": "The proposal was to add research and development, excluding social and humanities sciences.",
+        "claim": "Proposed adding research and development, excluding social and humanitarian sciences, to the Diia City activity list.",
         "supported": true,
-        "passage": 2
+        "passage": 1
       },
       {
-        "claim": "The proposal was to include repair and maintenance of electronics, computers, communications equipment, measuring and navigation instruments, and optical and photographic equipment.",
+        "claim": "Proposed adding repair and maintenance of electronic components and boards, computers and peripheral equipment, communications equipment, measuring, navigation, optical, and photographic equipment.",
         "supported": true,
         "passage": 3
+      },
+      {
+        "claim": "Proposed adding technical testing and research, excluding certification, using computerized control systems.",
+        "supported": true,
+        "passage": 5
       }
     ],
-    "answer_sha": "243723f6ce76"
+    "answer_sha": "20128253815d"
   },
   {
     "id": "o06",
     "type": "trap",
     "question": "Який строк дії відстрочки вказувати в нових посвідченнях при переоформленні бронювання за листом Мінекономіки?",
     "expected": "«На шість місяців»: так у чинній редакції листа від 10.01.2024. Редакція від 18.08.2023 розрізняла строк мобілізації для державних і місцевих органів і шість місяців для підприємств.",
-    "answer": "У нових посвідченнях при переоформленні бронювання працівникам підприємств слід зазначити строк дії відстрочки «на шість місяців» [1].",
+    "answer": "У нових посвідченнях при переоформленні бронювання працівникам підприємств зазначати строк дії відстрочки «на шість місяців» [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -875,32 +943,37 @@
       "reservation-reissue-letter-minekonomiky-2024-01-10#4",
       "reservation-reissue-letter-minekonomiky-2024-01-10#3",
       "reservation-reissue-letter-minekonomiky-2024-01-10#1",
-      "reservation-reissue-letter-minekonomiky-2024-01-10#2",
-      "reservation-reissue-letter-minekonomiky-2024-01-10#0"
+      "reservation-reissue-letter-minekonomiky-2024-01-10#0",
+      "reservation-reissue-letter-minekonomiky-2024-01-10#2"
     ],
-    "best_score": 0.9992883140352322,
-    "latency_s": 9.788306917005684,
+    "best_score": 0.9829334821805512,
+    "latency_s": 4.179285207996145,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
     "verdict": "correct",
-    "judge_reason": "The answer states the six-month validity ('на шість місяців') for enterprise employees, matching the reference's main fact; it omits the 10.01.2024 edition detail and the comparison with the 18.08.2023 edition, but these are supplementary and nothing it says contradicts the reference.",
+    "judge_reason": "The answer gives 'на шість місяців' as the validity period for the deferment in new certificates, matching the reference's main fact for the current 10.01.2024 redaction; it omits the historical distinction but does not contradict it.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "In new certificates issued when reservation is reissued, the deferment period for enterprise employees should be stated as \"на шість місяців\" (six months).",
+        "claim": "When reservation is renewed, new certificates for enterprise employees state the deferment term as six months.",
+        "supported": true,
+        "passage": 1
+      },
+      {
+        "claim": "The deferment term for military-liable employees working at enterprises is six months.",
         "supported": true,
         "passage": 1
       }
     ],
-    "answer_sha": "a272568fae51"
+    "answer_sha": "5381028aaf6c"
   },
   {
     "id": "o07",
     "type": "answerable",
     "question": "Як підприємство звіряє списки військового обліку з ТЦК, якщо воно розташоване за межами зони відповідальності цього ТЦК?",
     "expected": "Надсилає до РТЦК та СП два примірники витягів зі списків персонального військового обліку і копії військово-облікових документів; ТЦК протягом 3 діб звіряє і повертає примірник витягу з відміткою. Звіряння проводять за пунктом 46 постанови № 1487, за затвердженим графіком.",
-    "answer": "Відповідальні за ведення військового обліку надсилають до ТЦК та СП два примірники витягів зі списків і копії військово-облікових документів. ТЦК та СП проводить звіряння протягом трьох діб після отримання списків і повертає один примірник витягу з відміткою про звіряння [1].",
+    "answer": "Відповідальні за військовий облік надсилають до ТЦК та СП два примірники витягів зі списків і копії військово-облікових документів. ТЦК та СП протягом трьох діб проводить звіряння й повертає один примірник витягу з відміткою про звіряння [1].",
     "abstained": false,
     "reason": "answered",
     "sources": [
@@ -908,42 +981,42 @@
     ],
     "passages": [
       "military-registration-reconciliation-algorithm-zaporizhzhia-2026-07-17#0",
-      "reservation-critical-status-application-template-zaporizhzhia-2026-03-27#3",
       "reservation-reissue-letter-minekonomiky-2024-01-10#2",
-      "reservation-reissue-letter-minekonomiky-2024-01-10#1",
+      "reservation-critical-status-application-template-zaporizhzhia-2026-03-27#3",
+      "reservation-reissue-letter-minekonomiky-2024-01-10#5",
       "reservation-critical-enterprises-faq-zaporizhzhia-2026-03-27#5"
     ],
-    "best_score": 0.994605578731437,
-    "latency_s": 8.00536229199497,
+    "best_score": 0.9069306640910435,
+    "latency_s": 4.15984999993816,
     "abstention_ok": true,
     "source_ok": true,
     "key_facts": 1,
-    "verdict": "partial",
-    "judge_reason": "The answer gives the key facts: two copies of the extracts from the personal military registration lists plus copies of documents sent to the TCC/SP, verification within three days, and return of one copy with a verification mark. It omits the reference to paragraph 46 of resolution No. 1487 and the approved schedule, which are minor missing details but not the main fact.",
+    "verdict": "correct",
+    "judge_reason": "The answer gives the key facts: sending two copies of the extracts from the personal military registration lists plus copies of military registration documents, and the TCC returning one copy within three days with a verification mark. It omits the reference to paragraph 46 of resolution No. 1487 and the approved schedule, which are minor omissions, and it does not contradict the reference.",
     "faithfulness": 1,
     "claims": [
       {
-        "claim": "Відповідальні за ведення військового обліку надсилають до ТЦК та СП два примірники витягів зі списків",
+        "claim": "Відповідальні за військовий облік надсилають до ТЦК та СП два примірники витягів зі списків.",
         "supported": true,
         "passage": 1
       },
       {
-        "claim": "Відповідальні за ведення військового обліку надсилають до ТЦК та СП копії військово-облікових документів",
+        "claim": "Відповідальні за військовий облік надсилають до ТЦК та СП копії військово-облікових документів.",
         "supported": true,
         "passage": 1
       },
       {
-        "claim": "ТЦК та СП проводить звіряння протягом трьох діб після отримання списків",
+        "claim": "ТЦК та СП проводить звіряння протягом трьох діб.",
         "supported": true,
         "passage": 1
       },
       {
-        "claim": "ТЦК та СП повертає один примірник витягу з відміткою про звіряння",
+        "claim": "ТЦК та СП повертає один примірник витягу з відміткою про звіряння.",
         "supported": true,
         "passage": 1
       }
     ],
-    "answer_sha": "e237e266d876"
+    "answer_sha": "8b0036740960"
   },
   {
     "id": "o08",
@@ -955,13 +1028,13 @@
     "reason": "nothing relevant found",
     "sources": [],
     "passages": [],
-    "best_score": 0.019644458588160534,
-    "latency_s": 5.135803459001181,
+    "best_score": 0.010166466279349537,
+    "latency_s": 2.524056583060883,
     "abstention_ok": true,
     "source_ok": null,
     "key_facts": null,
     "verdict": "correct",
-    "judge_reason": "The reference says the documents don't contain the answer, and the system answer says the same thing, so it matches.",
+    "judge_reason": "The reference says the documents don't contain the answer, and the system's answer says the same thing, so it matches.",
     "faithfulness": null,
     "claims": [],
     "answer_sha": "10d41f20a308"

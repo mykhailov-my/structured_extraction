@@ -1,0 +1,15 @@
+.git
+.venv
+.cache
+.pytest_cache
+.ruff_cache
+.env
+**/__pycache__
+data/agent
+data/postings
+data/rag/raw
+results
+evals
+docs
+tests
+*.pdf

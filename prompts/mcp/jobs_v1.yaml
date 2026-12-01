@@ -1,0 +1,25 @@
+# The MCP server's tool descriptions (agent/mcp_server.py), what the model reads to choose a
+# tool. Versioned like the prompts: prompts/CHANGELOG.md.
+version: v1
+tools:
+  find_postings: |
+    Find Djinni job postings (2019-2026, mostly Python) in a database of 450 postings, by
+    fields: words in the title or description, a skill, a company, years, the most
+    experience or English a candidate has, remote/hybrid/office. Use it to list or count
+    postings that match conditions ("2025 postings for juniors with B1 English"). Don't use
+    it for what one posting says in its text (search_corpus does that), or for laws.
+    Returns `total`, the number of matching postings, and up to `limit` of the newest, each
+    with posting_id, title, company, date, experience in years, English level, remote and
+    salary when the posting shows one. Values it doesn't know are null.
+  posting_stats: |
+    Count job postings in the same database by year, English level, years of experience or
+    remote/hybrid/office, optionally only those with a skill or words: how a requirement
+    changed over the years ("the share of postings asking for Django each year"). Returns one
+    row a group: postings that match, of_all (every posting in the group), share
+    (postings / of_all), and the median top of the salary range where postings show one
+    (few do; with_salary says how many). Don't use it for a single posting.
+  get_posting: |
+    One posting from the database by its posting_id (from find_postings or the user): its
+    fields, skills, cities and description. Some postings are drafts that only recruiters may
+    read: then the answer is an error with 403, and you must tell the user that you have no
+    access to it, without looking for it another way.

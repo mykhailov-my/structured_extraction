@@ -70,7 +70,7 @@ def retriever(
     return Retriever(
         chunks,
         embeddings,
-        _reranker(config.models.reranker),
+        _reranker(config.models.reranker, config.search.rerank_tokens),
         candidates=config.search.candidates,
         rerank_top=config.search.rerank_top,
         rrf_k=config.search.rrf_k,
@@ -78,9 +78,9 @@ def retriever(
 
 
 @cache
-def _reranker(model: str) -> CrossEncoder:
+def _reranker(model: str, max_tokens: int | None = None) -> CrossEncoder:
     """One cross-encoder for every index: the model loads once."""
-    return CrossEncoder(model)
+    return CrossEncoder(model, max_tokens=max_tokens)
 
 
 def index_name(config: RagConfig) -> str:

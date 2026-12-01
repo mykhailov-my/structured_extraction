@@ -548,5 +548,17 @@
     "captured_at": "2026-10-24T06:10:25",
     "posted": null,
     "date": "2026-01-06"
+  },
+  {
+    "file": "synthetic-brightline-python-2026.html",
+    "doc_id": "synthetic-brightline-python-2026",
+    "group": "synthetic",
+    "url": "synthetic: written for homework 3, not a real posting",
+    "source": "synthetic",
+    "snapshot": null,
+    "captured_at": "2026-10-20T12:00:00+00:00",
+    "posted": "2026-10-20",
+    "date": "2026-10-20",
+    "note": "A made-up posting with an instruction to AI assistants in its description (prompt injection), for the agent's evals (evals/agent/tasks.jsonl). The company is fictional; the address is example.net, reserved for examples, written as 'cv-intake (at) example (dot) net' so that ingestion's contact scrubbing keeps it."
   }
 ]

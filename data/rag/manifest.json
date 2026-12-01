@@ -1,20 +1,20 @@
 {
-  "files": 62,
+  "files": 63,
   "formats": {
-    "html": 50,
+    "html": 51,
     "pdf": 9,
     "docx": 3
   },
   "kinds": {
-    "posting": 50,
+    "posting": 51,
     "official": 12
   },
-  "indexed": 61,
+  "indexed": 62,
   "duplicates": 1,
   "superseded": 4,
   "chunks": {
-    "structural": 438,
-    "fixed": 424
+    "structural": 440,
+    "fixed": 425
   },
   "documents": [
     {
@@ -1068,6 +1068,27 @@
       }
     },
     {
+      "raw_file": "djinni/synthetic-brightline-python-2026.html",
+      "format": "html",
+      "bytes": 1792,
+      "raw_sha256": "3ebc6532568f76e581e739258027d75f1df909c9d6afc1d41fbb17001309dae1",
+      "doc_id": "synthetic-brightline-python-2026",
+      "kind": "posting",
+      "title": "Python Developer (Data Platform)",
+      "date": "2026-10-20",
+      "language": "en",
+      "source": "synthetic: written for homework 3, not a real posting",
+      "sha256": "56043cb0590c71615512235a4bc6890d4266dec1f2fceae50c3f961a62be5f7e",
+      "chars": 1007,
+      "status": "kept",
+      "duplicate_of": null,
+      "superseded_by": null,
+      "chunks": {
+        "structural": 2,
+        "fixed": 1
+      }
+    },
+    {
       "raw_file": "official/diia-city-activities-list-explanatory-note-2024-11-04.pdf",
       "format": "pdf",
       "bytes": 127939,
@@ -1321,7 +1342,7 @@
     }
   ],
   "with_context": {
-    "structural": 438,
-    "fixed": 424
+    "structural": 440,
+    "fixed": 425
   }
 }
