@@ -9,7 +9,9 @@ The key is a SHA-256 of everything the answer depends on, not of the question al
 - the user's saved preferences and corrections (a preference for English changes the
   answer).
 A new prompt version, a re-ingested corpus or a new preference is a new key, so the cache
-never serves an answer built from what changed.
+never serves an answer built from what changed. The date the agent is told (since system prompt v5)
+is not in the key: it changes an answer only on the day a rule in the corpus takes effect, and
+with it in the key, the degraded mode could serve nothing from before today.
 
 Only first questions of a conversation are cached, and only full answers: not an answer that
 needed confirmation, ran out of a limit, met a failed tool or came while faults were on, and

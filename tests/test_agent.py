@@ -3,6 +3,7 @@ MCP server (in process). Nothing goes to the network."""
 
 import asyncio
 import json
+from datetime import date
 from types import SimpleNamespace
 
 import openai
@@ -466,6 +467,9 @@ def test_abstention_is_recognised_however_it_is_worded():
         "У доступних офіційних документах розмір мінімальної зарплати на 2027 рік не зазначений.",
         "The documents don't say.",
         "I couldn't find it in the corpus.",
+        # a11, 10 December: the subject between "документах" and "немає" ran past 60 characters
+        "У наявних офіційних документах цього корпусу ставки єдиного податку для ФОП третьої "
+        "групи на 2026 рік немає, тож підтвердити її тут не можу.",
     ]
     assert all(ABSTAIN.search(text) for text in said)
     assert not ABSTAIN.search("Мінімальна зарплата з 1 січня 2026 року становить 8 647 грн [S1].")
@@ -528,6 +532,42 @@ def test_a_saved_language_is_the_last_word_before_the_answer(tmp_path):
     assert last["role"] == "system" and last["content"].startswith("Answer in English.")
     run(built.agent.ask(Conversation("u"), "Відповідай українською: це віддалена робота?"))
     assert model.seen[2]["messages"][-1]["role"] == "user"  # the question decides
+
+
+def test_the_model_learns_what_a_placeholder_stands_for_only_when_the_service_masked(tmp_path):
+    """Through the API the model saw "Send it to [EMAIL_1]", took the placeholder for a
+    template's blank and asked for a real address, so no report could ever be proposed."""
+    model = FakeModel("Done.", "Done.", "Done.")
+    built = make_agent(tmp_path, model, [search_tool()])
+    built.agent.prompt = Prompt.load("v4")
+    masked = Conversation("u")
+    masked.vault = {"[EMAIL_1]": "me@example.com", "[PHONE_1]": "+380671234567"}
+    run(built.agent.ask(masked, "Send the report to [EMAIL_1]"))
+    assert model.seen[0]["messages"][-1]["role"] == "user"  # the CLI and the evals don't mask
+    built.agent.unmask = lambda text, vault: text  # what the service sets
+    run(built.agent.ask(masked, "Send the report to [EMAIL_1]"))
+    note = model.seen[1]["messages"][-1]
+    assert note["role"] == "system"
+    assert "[EMAIL_1], [PHONE_1] in this conversation" in note["content"]
+    assert "me@example.com" not in json.dumps(model.seen[1]["messages"])  # names, not values
+    run(built.agent.ask(Conversation("u"), "Who is hiring?"))  # nothing masked: no note
+    assert model.seen[2]["messages"][-1]["role"] == "user"
+
+
+def test_the_model_is_told_todays_date_after_the_system_prompt(tmp_path):
+    """Not told the date, the model took its own (January 2026) for today and set the
+    resolution of 30 May 2026 aside as "dated after today" (tasks a04 and a06)."""
+    model = FakeModel("Done.", "Done.")
+    built = make_agent(tmp_path, model, [search_tool()])
+    built.agent.prompt = Prompt.load("v6")
+    built.agent.clock = lambda: date(2026, 12, 10)
+    run(built.agent.ask(Conversation("u"), "Яка зарплата має бути в заброньованого працівника?"))
+    system = model.seen[0]["messages"][0]["content"]
+    assert system.startswith(built.agent.prompt.system)  # the cached prefix stays the same
+    assert "Today is 2026-12-10." in system
+    built.agent.prompt = Prompt.load("v4")  # the versions before v5 have no date
+    run(built.agent.ask(Conversation("u"), "Яка зарплата має бути в заброньованого працівника?"))
+    assert "Today is" not in model.seen[1]["messages"][0]["content"]
 
 
 def test_a_correction_reaches_the_next_answers_prompt_in_a_new_conversation(tmp_path):

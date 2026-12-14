@@ -40,7 +40,7 @@ from rag.answer import question_language
 log = logging.getLogger(__name__)
 RESULTS = EVALS / "results"
 ABSTAIN = re.compile(
-    r"документах[^.]{0,60}(?:немає|нема|не має|не знайш|не вказ|не містить|не зазнач|не навед)"
+    r"документах[^.]{0,100}(?:немає|нема|не має|не знайш|не вказ|не містить|не зазнач|не навед)"
     r"|(?:немає|нема)[^.]{0,30}(?:даних|інформації|відомостей|такої)"
     r"|не (?:знайш|знайд)\w*|нічого не знайдено|не містять"
     r"|the documents don.t|don.t (?:say|have|mention)|doesn.t (?:say|mention|list|give)"

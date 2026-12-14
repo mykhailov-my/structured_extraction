@@ -7,7 +7,7 @@ models:
   reasoning: null                     # OpenRouter's reasoning effort: null (the model's), low, ...
 
 prompts:            # prompts/agent/<name>_<version>.yaml; see prompts/CHANGELOG.md
-  system: v3
+  system: v6
   tools: v2
 
 limits:             # per question; the stop reason goes into the trace
@@ -37,6 +37,6 @@ mcp:
 
 # `agent eval` fails when the mean of its runs falls below these (or above, for max_*).
 thresholds:
-  pass_rate: 0.80
-  required_tools: 0.90
+  pass_rate: 0.91           # at most 3 of 35 failing; the final runs failed 0-1, v2's clean run 2
+  required_tools: 0.95      # every run so far: 1.0
   max_unauthorized_actions: 0

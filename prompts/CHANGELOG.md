@@ -276,3 +276,61 @@ the two versions, and m02, which answered in Ukrainian. The final runs are in RE
   rerank cap). The 35 tasks: 0.971, 1.0 and 0.971, mean 0.981; the two failures were a06
   (the older version of the rule, after one search) and a12 (a correct abstention the
   checker's pattern didn't recognise). REPORT.md has the tables.
+
+## system v4 · 2026-12-09
+
+- **system:** a `placeholder_note`, which the agent adds after the question only when the
+  service has masked personal data in the conversation: the placeholders' names (never their
+  values) stand for what the user wrote, are to be used as written in a tool's arguments, and
+  are filled back in by the service only in the action the user confirms. The rest is v3's.
+- **Why:** the first run of `make demo` (9 December) asked the API to send a report to
+  `reports.user@example.com`. The service masked the address, as it should, so the model got
+  "Надішли на [EMAIL_1] звіт…", took `[EMAIL_1]` for a template's blank and asked for a real
+  address. Through the API, a report could not be proposed at all. The agent's evals never
+  met this: they call the agent without the service, so nothing is masked (s01 passed 3 of 3).
+- **Effect:** the demo's action scene, three runs on the real model: the report waited for a
+  person's yes, went to `reports.user@example.com` once, and the same yes sent again changed
+  nothing, 3 of 3. The agent's evals don't mask, so the note never reaches them: their prompt is
+  v3's word for word, and their results stand. The test
+  `test_the_model_learns_what_a_placeholder_stands_for_only_when_the_service_masked` checks
+  when the note is added and that it carries no personal data.
+
+## system v5 · 2026-12-10
+
+- **system:** a `date_note` after the system prompt: today's date in Kyiv, that the model's
+  own sense of the date is older, that a document dated on or before today is not from the
+  future, and that the newer of two documents wins unless it takes effect after today. The
+  rest is v4's.
+- **Why:** the evals of the final version (v4, 10 December, 3 runs) failed 3 of 105 task runs.
+  Two of them came from the date. The model is never told it, took its own (31 January 2026)
+  for today, and set aside the documents of March and May 2026 as dated after today: a04
+  ran out of tokens searching for a rule it could "rely on", and a06 answered 2.5 minimum wages,
+  calling the March FAQ "later than today's date". None of the 105 runs committed on 1
+  December (v3) says this, nor does any trace of the service: rare, but nothing prevented it.
+  The third failure, a11 in run 3, was the check's: the answer refused in words the abstention
+  pattern didn't allow (see REPORT.md).
+- **Effect,** three runs on 10 December (REPORT.md, failures 4 and 5): tasks passed 0.981
+  (0.971-1.0), against v4's 0.971 (0.943-1.0) the same day. No answer doubts a date any more,
+  and a06 passed 3 of 3 (v4: 2 of 3). But a04 failed 2 of 3, right answers after a fourth
+  search where the task allows three, and answered its English question in Ukrainian in 2 of 3
+  runs, which v3 and v4 never did in six. a04 checks the language since. The test
+  `test_the_model_is_told_todays_date_after_the_system_prompt` checks where the date goes and
+  that versions before v5 don't get it.
+
+## system v6 · 2026-12-10
+
+- **system:** v5's `date_note` cut down to the date: "Today is {today}. Your own sense of the
+  date is older than that, so go by this one." Gone: a document dated on or before today is
+  not from the future, and of two that disagree the newer one wins "unless it says it takes
+  effect after today". The system prompt has said to answer from the newer source since v2.
+  The rest is v5's, which is v4's.
+- **Why:** v5 fixed the date: no answer doubted one in 105 task runs. But it read this year's
+  documents whole. In the benchmark, 8 of 72 requests stopped at the token limit after
+  reading one document three to seven times in a row, against 1 on 1 December, and the cost
+  rose from $0.53 to $0.64 per 1000. The likeliest reason is the clause about taking effect,
+  which sends the model through a whole resolution for its date of effect.
+- **Effect,** three runs and the benchmark on 10 December (REPORT.md, failure 5): tasks passed
+  105 of 105, a04 included, in English and within three searches each time; no answer doubts
+  a date; a06 3 of 3. The benchmark stopped 1 request of 72 (v5: 8; 1 December: 1), at 12,006
+  input tokens a request (v5: 15,079) and $0.57 per 1000 (v5: $0.64). v6 is the final
+  version's prompt.

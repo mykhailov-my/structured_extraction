@@ -4,6 +4,9 @@
     if reply.pending:                       # an action waits for a person
         reply = await agent.confirm(conversation, approve=True)
 
+The model is told today's date (in Kyiv): its own sense of the date is older than the newest
+documents, which it would otherwise set aside as "dated after today".
+
 One question runs within agent.yaml's limits: steps (calls to the model), tool calls, tokens,
 dollars and time. A limit stops the search, not the answer: the model writes what it found,
 marked as partial (with `reserve_tokens` kept for that), and the trace records the reason.
@@ -22,9 +25,11 @@ import time
 import uuid
 from collections.abc import Awaitable, Callable
 from dataclasses import asdict, dataclass, field
+from datetime import date, datetime, timedelta, timezone, tzinfo
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import yaml
 
@@ -41,6 +46,15 @@ UNAVAILABLE = {
     "uk": "Модель зараз недоступна, тож я не можу відповісти. Спробуйте, будь ласка, пізніше.",
     "en": "The model is unavailable right now, so I can't answer. Please try again later.",
 }
+try:
+    KYIV: tzinfo = ZoneInfo("Europe/Kyiv")
+except ZoneInfoNotFoundError:  # a slim image without the tz database: Kyiv's winter time
+    KYIV = timezone(timedelta(hours=2))
+
+
+def today() -> date:
+    """Kyiv's date: the documents and their rules are Ukrainian."""
+    return datetime.now(KYIV).date()
 
 
 @dataclass
@@ -49,6 +63,8 @@ class Prompt:
     system: str
     stop_note: str  # appended when a limit stops the search
     language_note: str = ""  # after the question, when the user saved a language (v3)
+    placeholder_note: str = ""  # after the question, when the service masked personal data (v4)
+    date_note: str = ""  # after the system prompt: today's date (v5, v6)
 
     @classmethod
     def load(cls, version: str) -> "Prompt":
@@ -58,6 +74,8 @@ class Prompt:
             data["system"].strip(),
             data["stop_note"].strip(),
             data.get("language_note", "").strip(),
+            data.get("placeholder_note", "").strip(),
+            data.get("date_note", "").strip(),
         )
 
 
@@ -149,12 +167,14 @@ class Agent:
         traces: Path | None = None,
         redact: Callable[[str], str] | None = None,
         unmask: Callable[[str, dict[str, str]], str] | None = None,
+        clock: Callable[[], date] = today,
     ) -> None:
         self.config, self.model, self.executor, self.memory = config, model, executor, memory
         self.tools = tools
         self.specs = [tool.spec() for tool in tools]
         self.prompt = prompt or Prompt.load(config.prompts.system)
         self.traces, self.redact, self.unmask = traces, redact, unmask
+        self.clock = clock
 
     # --- the public API ---------------------------------------------------------------------
 
@@ -172,6 +192,12 @@ class Agent:
             # After the question: in the system prompt alone, the question's own language
             # won most of the time (task m02).
             note = self.prompt.language_note.format(language=language)
+            messages.append({"role": "system", "content": note})
+        if self.unmask is not None and conversation.vault and self.prompt.placeholder_note:
+            # Only the service masks. Without the note the model took "[EMAIL_1]" for a
+            # template's blank and asked for a real address instead of proposing the report.
+            names = ", ".join(sorted(conversation.vault))  # the placeholders, never the values
+            note = self.prompt.placeholder_note.format(placeholders=names)
             messages.append({"role": "system", "content": note})
         return await self._run(conversation, messages, trace, question=text, on_event=on_event)
 
@@ -424,6 +450,11 @@ class Agent:
 
     def _messages(self, conversation: Conversation, trace: Trace) -> list[dict[str, Any]]:
         parts = [self.prompt.system]
+        if self.prompt.date_note:
+            # Not told the date, the model took its own (January 2026) for today and set the
+            # resolution of 30 May 2026 aside as "dated after today" (a04 and a06, 10 December).
+            # After the system prompt, so that its cached prefix stays the same from day to day.
+            parts.append(self.prompt.date_note.format(today=self.clock().isoformat()))
         if facts := self.memory.prompt(conversation.user_id):
             parts.append(facts)
         if conversation.history.summary:

@@ -1,7 +1,7 @@
 # Everything runs through uv, which installs Python 3.12 and the locked dependencies on first use.
 
 .DEFAULT_GOAL := help
-.PHONY: help setup models data archive postings label run eval check rag retrieval ask agent agent-eval mcp serve bench docker test lint format
+.PHONY: help setup models data archive postings label run eval check rag retrieval ask agent agent-eval mcp serve bench demo pitch docker test lint format
 REDIS_URL ?= memory://
 
 help: ## List the targets
@@ -60,6 +60,12 @@ serve: ## Homework 4: the API on :8000, Redis in process (or: docker compose up)
 
 bench: ## Homework 4: the latency and cost benchmark (TTFT, p50/p99, stages)
 	uv run python main.py service bench
+
+demo: ## Homework 4: a narrated live demo of the service, scene by scene (Enter between them)
+	uv run python main.py service demo
+
+pitch: ## The course project's pitch: the demo's four scenes for a five-minute talk
+	uv run python main.py service demo --pitch
 
 docker: ## Homework 4: the API and Redis in Docker
 	docker compose up --build

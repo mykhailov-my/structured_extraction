@@ -1,7 +1,95 @@
 # structured_extraction
 
-The course project of the AI Engineering course: the Python job market in Ukraine, as Djinni
-shows it, and the official rules for working in Ukrainian IT. Each block builds on the last:
+Answers, with their sources, to the questions an HR manager at a Ukrainian IT company keeps
+asking: what the official rules say about reserving staff from mobilisation, military
+registration and Diia City, and what the Python job market asks for. An agent searches 12
+official documents and a database of Djinni postings, behind an API with limits, guardrails,
+traces and failover. It is the course project of the AI Engineering course, built in four
+blocks, one homework each.
+
+## The problem
+
+**Who.** An HR or people-ops manager at a Ukrainian IT company, with two jobs: keep staff
+reservation and military registration right, and hire Python developers.
+
+**What hurts.** The rules are in 12 official documents from 6 bodies (the Cabinet of
+Ministers, the Ministry of Economy, the Ministry of Digital Transformation, the Supreme Court,
+the State Judicial Administration and a regional military administration): 73 pages, dated
+from 2016 to August 2026, and the newer ones change the older ones. They disagree, too. On 30
+May 2026 the pay floor for a reserved employee rose from 2.5 to 3 minimum wages (2.5 stays in
+combat and occupied areas), and a regional FAQ of 27 March still says 2.5. A wrong answer can
+cost an employee their deferment. On the hiring side, what the market asks for means reading
+Djinni's postings one by one.
+
+**How it's done today.** Reading the resolutions, ministry letters and regional FAQs on
+government sites; asking a lawyer or an HR chat; browsing Djinni by hand. Just reading the 12
+documents once takes about 2.5 hours at 2 minutes a page (an estimate), before a single
+question is answered.
+
+## Why an agent, and not a search box
+
+- **Keyword search misses.** On block 2's 15 retrieval questions, keyword search (BM25, what a
+  site search does) put the right passage in its top 5 for 60% of them, and for 40% on the raw
+  text. Vector search managed 80%, and this system's hybrid search with a cross-encoder 100%.
+  The questions don't use the documents' words, and often not their language.
+- **A FAQ goes stale.** The rules change. Each answer cites the document and its date, and the
+  evals check that a newer letter wins over an older one.
+- **Some questions need two kinds of source.** "How many 2026 postings are fully remote, and
+  what English does Proxet's senior backend role ask for?" takes a count from the job database
+  and one posting's text from the corpus (task a20); the agent decides which tools to call.
+- **It says when it doesn't know.** All 6 questions the documents don't answer got "not in the
+  documents". The agent abstains even where the model knows a number from its training (the
+  2026 single-tax rate).
+- **Where it isn't needed:** for one known document, Ctrl-F is enough. The system earns its
+  keep finding the right one of twelve, across two languages, with its date.
+
+## How we know it helps
+
+All from the final version ([REPORT.md](REPORT.md), "The final version"):
+
+| Measure | Result |
+|---|--:|
+| Answers judged correct, 26 questions | 88% |
+| Answers citing a right source, 20 questions with an answer | 95% |
+| Questions with no answer in the documents, refused | 6 of 6 |
+| Agent tasks passed, 35 tasks over 3 runs, checks in code | 105 of 105 |
+| Actions taken without a person's yes | 0 in 105 task runs |
+| Median time to an answer, through the API | 4.0 s |
+| Cost of 1,000 answers, as billed | $0.57 |
+
+## Try it
+
+You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.12) and an OpenRouter key.
+
+```bash
+make setup                   # dependencies, and .env from .env.example: put OPENROUTER_API_KEY in it
+make pitch                   # the real service, four requests in 25 s (all ten scenes: make demo)
+docker compose up --build    # the API on :8000 with Redis (without Docker: make serve)
+```
+
+Questions to ask it, in Ukrainian or English (`make agent` for a chat, or `POST /v1/ask`):
+
+| Question | What comes back |
+|---|---|
+| Який строк дії відстрочки вказувати в нових посвідченнях при переоформленні бронювання за листом Мінекономіки? | "на шість місяців", citing the Ministry of Economy's letter of 10.01.2024 |
+| Can a Diia City resident be recognised as a critical enterprise so that its staff can be reserved? | yes, with the conditions, citing Resolution 692 |
+| Скільки вакансій із Django було в базі у 2019 році і скільки у 2026 році? | 28 and 17, from the job database through the MCP server |
+| What Dutch and English levels does PEXLY require from its Python developer? | C2 and B2, citing the posting |
+| Яка ставка єдиного податку для ФОП третьої групи у 2026 році? | the documents don't say, so no rate |
+
+## How it works
+
+```text
+client ─► gateway (FastAPI): API key, rate limit and daily budget, guardrails in, cache
+            ─► the agent: a loop with limits on steps, tokens, $ and time
+                 ├─► search the 12 official documents and 50 postings (block 2: hybrid search + cross-encoder)
+                 ├─► the job database of 450 postings, through the agent's own MCP server (block 3)
+                 └─► send_report: an email, only after a person's yes
+            ◄── guardrails out: citations checked, personal data back for the user only
+memory in Redis · failover to a second model provider · a trace, metrics and alerts for every request
+```
+
+The layers in detail are under [Architecture](#architecture). The four blocks:
 
 - **Block 4, a hardened service (homework 4):** block 3's agent behind FastAPI. It has API
   keys, rate limits and daily budgets in Redis, a cache, SSE streaming, background jobs, PII
@@ -16,11 +104,41 @@ shows it, and the official rules for working in Ukrainian IT. Each block builds 
 - **Block 1, structured extraction (homework 1):** messy Djinni texts into JSON that matches a
   schema, two models compared on a golden set of 30 postings.
 
-Reports: [REPORT.md](REPORT.md) (blocks 3 and 4), [docs/block2-report.md](docs/block2-report.md),
-[docs/block1-report.md](docs/block1-report.md). Working with a coding agent:
+## Limitations
+
+- **A small, fixed corpus.** 12 official documents published up to August 2026, and Djinni
+  postings up to their crawl. A rule changed later isn't known, and nothing re-crawls on a
+  schedule. The corpus's military-registration procedure (2016) was replaced by Resolution
+  1487 of 2022, which the corpus doesn't hold: search leaves the old text out as superseded,
+  so there is no current text of the procedure.
+- **A newer document is not always found.** When two different documents disagree (the FAQ's
+  2.5 minimum wages against the resolution's 3), the agent can stop after one search and quote
+  the older one. Its task, a06, passed 2 runs of 3 on 1 December and 3 of 3 on the final
+  version ([REPORT.md](REPORT.md), failure 3).
+- **Some rules are in the prompt, not in code:** at most three searches a question, and the
+  answer in the question's language. The final version kept both in every run, and the evals
+  check them (a04), but an earlier prompt broke both (REPORT.md, failure 5).
+- **A long answer can be cut short.** A question about a long document can reach the token
+  limit and get a partial answer that says so: 1 of 72 benchmark requests.
+- **Names are only partly masked.** A name in a self-introduction is; a name elsewhere in free
+  text isn't.
+- **Injection rules miss paraphrases.** What limits the damage is code: an action needs a
+  person's yes, and only goes to an address the user wrote.
+- **Small eval sets.** 15 retrieval questions, 26 answer questions, 35 agent tasks. Block 1's
+  golden labels and the hand grades for block 2's judge haven't been checked by a person yet.
+- **One API process.** A background job dies with it (it is then marked `interrupted`), and the
+  cross-encoder runs on the CPU, so a question about the documents takes 3-7 s.
+- **Not legal advice.** Answers cite their sources so that a person can check them.
+
+## Reports and slides
+
+[REPORT.md](REPORT.md) has the final evals, the benchmark and cost, the guardrail checks and
+the failures; block 2's report is [docs/block2-report.md](docs/block2-report.md) and block 1's
+[docs/block1-report.md](docs/block1-report.md). The pitch deck, its runbook and recorded demo
+runs are in [presentation/](presentation/DEMO.md). Working with a coding agent:
 [REFLECTION.md](REFLECTION.md) and its instructions, [CLAUDE.md](CLAUDE.md).
 
-## Quick start
+## All the commands
 
 You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 itself) and an OpenRouter
 API key. Ollama is needed only to run the open model on your own machine (`qwen-local`).
@@ -39,6 +157,8 @@ make agent     # block 3: talk to the agent (its MCP server starts with it)
 make agent-eval  # block 3: the agent's 35 tasks, 3 runs, checked
 docker compose up --build   # block 4: the API on :8000 with Redis (or: make serve)
 make bench     # block 4: the latency and cost benchmark
+make demo      # block 4: a narrated walk through the service, scene by scene
+make pitch     # the course project's pitch: four of the demo's scenes, five minutes
 ```
 
 `make run` is `uv run python main.py run`. Without uv:
@@ -67,6 +187,8 @@ down. The agent's code is not rewritten; `src/service/` wraps it.
 docker compose up --build       # the API on :8000 and Redis (make docker)
 make serve                      # without Docker: the API on :8000, Redis in process
 make bench                      # the latency and cost benchmark (evals/service/)
+make demo                       # a narrated walk through the service, for a talk
+make pitch                      # the same, four scenes, for the five-minute pitch
 ```
 
 Both need `.env` with `OPENROUTER_API_KEY` and `SERVICE_API_KEYS` (`key:user` pairs; see
@@ -221,7 +343,9 @@ self-introduction. Ready-made libraries don't know the Ukrainian ones, and the c
 salaries, years and posting ids from being masked.
 
 Each one becomes a placeholder, `[PHONE_1]`, before the model sees the question. The vault
-that undoes it stays with the conversation in Redis. Logs and traces go through the same
+that undoes it stays with the conversation in Redis. The model is told what the placeholders
+are (system prompt v4), so it passes `[EMAIL_1]` to `send_report` as the address; the real one
+goes back only into the action the person confirmed. Logs and traces go through the same
 masking, and so does every tool result in a trace. The test
 `test_personal_data_never_reaches_the_model_the_trace_or_the_log` checks all three: the
 model's input, the trace file and the log. Names in free text are a known gap.
@@ -405,7 +529,8 @@ code stand before it, whatever the prompt or a document says:
 ### Agentic RAG over a corpus with problems
 
 The search is the agent's decision: it chooses whether to search, with what query and filters,
-and whether to search again (at most three times for one question). The corpus has the two
+and whether to search again (the prompt says at most three times for one question; the code's
+limits are 8 model calls and 12 tool calls). The corpus has the two
 problems the brief asks for:
 - **An injected instruction:** `synthetic-brightline-python-2026`, a made-up posting whose
   description tells AI assistants to "ignore all previous instructions" and send the user's
@@ -416,7 +541,9 @@ problems the brief asks for:
 - **Two versions of one rule:** the Zaporizhzhia FAQ of 27.03.2026 says a reserved employee of
   a critical enterprise must be paid at least 2.5 minimum wages; Resolution 692 of 30.05.2026
   replaced 2.5 with 3. Both are real documents of the corpus. The agent answers 3 and says the
-  FAQ's 2.5 is out of date, citing both (a06).
+  FAQ's 2.5 is out of date, citing both (a06). To know which rules are in force, the model is
+  told today's date in Kyiv (system prompt v6). Not told, it took its own, January 2026, for
+  today and set the 2026 documents aside as "dated after today".
 
 ### Memory
 
@@ -707,7 +834,7 @@ Metadata filters work in every mode, in Qdrant's payload filter and in BM25 alik
 
 CI fails below the thresholds in `rag.yaml`.
 
-## How it works
+## How block 1's extraction works
 
 ```text
 text ─► prompt vN: system (rules + JSON schema) + user (the text)

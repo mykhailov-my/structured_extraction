@@ -33,9 +33,9 @@ answer:
 # run with room for the run-to-run spread (REPORT.md: up to 0.06 on the judge).
 thresholds:
   recall_at_5: 0.90        # retrieval questions, the mode above: one miss of 15 passes
-  source_accuracy: 0.85    # answerable questions whose answer cites a right source
+  source_accuracy: 0.90    # answerable questions whose answer cites a right source: 0.95 in every run
   abstention: 0.85         # unanswerable questions answered "not in the documents": all 6
   key_facts: 0.80          # expected facts found in the answers
-  judge_correct: 0.75      # the calibrated judge's "correct"
-  faithfulness: 0.90       # claims supported by the passages
+  judge_correct: 0.80      # the judge's "correct": 0.846-0.885; it moves up to 0.06 run to run
+  faithfulness: 0.95       # claims supported by the passages: 0.98-1.00
   judge_agreement: 0.70    # the judge agrees with the hand grades

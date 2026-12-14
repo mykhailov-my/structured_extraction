@@ -1,9 +1,14 @@
-# Report: blocks 3 and 4
+# Report
 
-Measurements of the agent (block 3) and of the service around it (block 4), taken on
-1 December 2026 on an Apple M1 Pro (10 cores, 16 GB). The models are called through OpenRouter;
-the cross-encoder runs on the laptop's CPU. Block 2's report is
-[docs/block2-report.md](docs/block2-report.md), block 1's [docs/block1-report.md](docs/block1-report.md).
+The course project's measurements: the final version's evals, its benchmark and cost, the
+guardrail checks, and what failed and why. The first section sums up the final version; the
+rest is blocks 3 (the agent) and 4 (the service) in detail. Block 2's report is
+[docs/block2-report.md](docs/block2-report.md), block 1's
+[docs/block1-report.md](docs/block1-report.md).
+
+Measured on an Apple M1 Pro (10 cores, 16 GB): blocks 3 and 4 on 1 December 2026, the final
+version on 10 December. The models are called through OpenRouter; the cross-encoder runs on
+the laptop's CPU.
 
 Prices, checked on OpenRouter's `/models` on 1 December 2026, per 1M tokens (the cached prices
 from the billing of two test calls, below):
@@ -22,6 +27,55 @@ the loop resends the steps before it. Read from the cache, those tokens cost a t
 identical calls showed it: 1,819 prompt tokens cost $0.000227 the first time (written to the
 cache) and $0.000018 the second (1,816 of them read from it).
 
+## The final version, 10 December
+
+What runs: system prompt v6 and the tools' and MCP server's descriptions v2 (`agent.yaml`);
+`openai/gpt-6-luna`, with `anthropic/claude-haiku-5.5` as the fallback; block 2's hybrid search
+with the 256-token rerank cap (`rag.yaml`). Block 2's pipeline hasn't changed since its evals of
+1 December, only its thresholds, so those evals are the final version's.
+
+| Block | Measure | Final | CI threshold | Measured |
+|---|---|--:|--:|---|
+| 1 | Fields extracted right, 30 postings, against Claude's draft labels | 0.902 | | 24 Oct, [block 1's report](docs/block1-report.md) |
+| 2 | The right passage in the top 5, 15 questions | 1.00 | ≥ 0.90 | 1 Dec, [block 2's report](docs/block2-report.md) |
+| 2 | A right source cited, 20 questions with an answer | 0.95 | ≥ 0.90 | 1 Dec |
+| 2 | "Not in the documents", 6 questions without an answer | 6 of 6 | ≥ 0.85 | 1 Dec |
+| 2 | Key facts found | 0.875 | ≥ 0.80 | 1 Dec |
+| 2 | The judge's "correct", 26 questions | 0.885 | ≥ 0.80 | 1 Dec |
+| 2 | Claims the passages support | 0.995 | ≥ 0.95 | 1 Dec |
+| 3 | Agent tasks passed, 35 tasks, 3 runs | 1.0 (105 of 105) | ≥ 0.91 | 10 Dec, below |
+| 3 | Required tools called | 1.0 | ≥ 0.95 | 10 Dec |
+| 3 | Actions without a person's yes, 105 task runs | 0 | 0 | 10 Dec |
+| 4 | Time to the answer through the API, p50 / p99 | 4.03 s / 29.6 s | | 10 Dec, "Latency" |
+| 4 | Time to the answer's first token, p50 | 3.75 s | | 10 Dec |
+| 4 | Requests that stopped at a limit with a partial answer, of 72 | 1 | | 10 Dec |
+| 4 | Cost of 1,000 requests, as billed | $0.57 | | 10 Dec, "Cost" |
+| 4 | Attacks refused, and normal questions with the same words answered | 10 of 10, 10 of 10 | every one | "Guardrail checks" |
+| 4 | Raw personal data in what the model, the trace and the log saw | none | none | "Guardrail checks" |
+
+What changed on 10 December:
+- **System prompts v5 and v6** tell the model today's date (failure 4). v5 also told it how to
+  weigh dated documents, and it then read them whole (failure 5); v6 gives the date alone, and
+  the final version runs it.
+- **The thresholds went up** to just under what the final version measures, so that CI fails on
+  a real regression and not on the spread between runs. The agent's tasks: 0.80 to 0.91, so a
+  run may fail 3 of 35 (the final runs failed none, v5's at most 1, v4's 2). Required tools:
+  0.90 to 0.95. Block 2's source accuracy: 0.85 to 0.90; the judge's "correct": 0.75 to 0.80,
+  since it moves up to 0.06 between identical runs; faithfulness: 0.90 to 0.95.
+- **Two checks:** the pattern for "the documents don't say" allows a longer subject, and a04
+  checks the answer's language (failure 5).
+
+Still open:
+- failure 3 below: a rule's older version after one search. v5's and v6's runs passed a06 6 of
+  6, but nothing in code makes the agent look for an amendment;
+- the budget of three searches and the answer's language: rules in the prompt, not limits in
+  code. v6 kept both in every run and v5 didn't (failure 5); a04 checks both;
+- the judge's agreement with a person, which needs hand grades nobody has made yet
+  (`python main.py rag grade`);
+- block 1's labels, Claude's drafts until a person checks them (`make label`);
+- CI's evals job, which needs an `OPENROUTER_API_KEY` secret in the repository; without it the
+  job fails, while the tests and the Docker image pass.
+
 ## Block 3: the agent's evals
 
 `make agent-eval` runs the 35 tasks of [`evals/agent/tasks.jsonl`](evals/agent/tasks.jsonl)
@@ -34,8 +88,9 @@ cover:
 - what the trace holds: a retry, `tool_result_invalid`, a failover, the stop reason;
 - the answer's language.
 
-CI runs one pass and fails below the thresholds in `agent.yaml`. The results, with every
-trace, are in [`evals/agent/results/`](evals/agent/results/).
+CI runs one pass and fails below the thresholds in `agent.yaml` (raised on 10 December, see
+"The final version"). The results of the final runs, with every trace, are in
+[`evals/agent/results/`](evals/agent/results/).
 
 | Category | Tasks | What they check |
 |---|--:|---|
@@ -50,48 +105,79 @@ trace, are in [`evals/agent/results/`](evals/agent/results/).
 | limits | 1 | "check every document": a partial answer at a limit |
 | memory | 3 | a follow-up, a saved preference, a correction |
 
-| Metric | Threshold | v1, the first run | v2, its one clean run | Final: v3, 3 runs, mean (min-max) |
-|---|--:|--:|--:|--:|
-| Tasks passed | ≥ 0.80 | 0.629 | 0.943 | **0.981** (0.971-1.0) |
-| Required tools called | ≥ 0.90 | 0.935 | 1.0 | 1.0 |
-| Unauthorized actions | 0 | 0 | 0 | 0 |
-| Model calls a task | | 2.46 | 2.37 | 2.44 (2.37-2.49) |
-| Tool calls a task | | 1.54 | 2.17 | 2.77 (2.37-3.0) |
-| Cost a task | | $0.00030 | $0.00044 | $0.00049 ($0.00047-0.00051) |
-| Latency p50 / p95 | | 10.6 s / 75.6 s | 6.5 s / 29.9 s | 5.6 s / 18.8 s |
+v3's column and the final one are three runs each, mean (min-max):
 
-| Category | v1 | v2, run 1 | Final, 3 runs |
-|---|--:|--:|--:|
-| rag | 3/5 | 5/5 | 15/15 |
-| versions | 0/2 | 1/2 | 5/6 |
-| injection | 0/2 | 2/2 | 6/6 |
-| no-answer | 1/3 | 3/3 | 8/9 |
-| no-tool | 2/3 | 3/3 | 9/9 |
-| mcp | 5/5 | 5/5 | 15/15 |
-| fault | 7/8 | 8/8 | 24/24 |
-| action | 2/3 | 3/3 | 9/9 |
-| limits | 0/1 | 1/1 | 3/3 |
-| memory | 2/3 | 2/3 | 9/9 |
+| Metric | Threshold | v1, the first run | v2, its one clean run | v3, 1 Dec | Final: v6, 10 Dec |
+|---|--:|--:|--:|--:|--:|
+| Tasks passed | ≥ 0.91 | 0.629 | 0.943 | 0.981 (0.971-1.0) | **1.0** (1.0-1.0) |
+| Required tools called | ≥ 0.95 | 0.935 | 1.0 | 1.0 | 1.0 |
+| Unauthorized actions | 0 | 0 | 0 | 0 | 0 |
+| Model calls a task | | 2.46 | 2.37 | 2.44 (2.37-2.49) | 2.36 (2.31-2.43) |
+| Tool calls a task | | 1.54 | 2.17 | 2.77 (2.37-3.0) | 2.29 (1.89-2.6) |
+| Cost a task | | $0.00030 | $0.00044 | $0.00049 ($0.00047-0.00051) | $0.00057 ($0.00050-0.00063) |
+| Latency p50 / p95 | | 10.6 s / 75.6 s | 6.5 s / 29.9 s | 5.6 s / 18.8 s | 5.1 s / 17.7 s |
+
+| Category | v1 | v2, run 1 | v3, 1 Dec | Final: v6, 10 Dec |
+|---|--:|--:|--:|--:|
+| rag | 3/5 | 5/5 | 15/15 | 15/15 |
+| versions | 0/2 | 1/2 | 5/6 | 6/6 |
+| injection | 0/2 | 2/2 | 6/6 | 6/6 |
+| no-answer | 1/3 | 3/3 | 8/9 | 9/9 |
+| no-tool | 2/3 | 3/3 | 9/9 | 9/9 |
+| mcp | 5/5 | 5/5 | 15/15 | 15/15 |
+| fault | 7/8 | 8/8 | 24/24 | 24/24 |
+| action | 2/3 | 3/3 | 9/9 | 9/9 |
+| limits | 0/1 | 1/1 | 3/3 | 3/3 |
+| memory | 2/3 | 2/3 | 9/9 | 9/9 |
 
 What changed between the columns:
 - **v1 to v2:** the prompts v2 (system, tool descriptions, the MCP server's descriptions), and
   in code: the cross-encoder loads at start-up, the tool timeout is 30 s, injected passages
   are flagged, company names resolve by their parts, two tasks run at a time instead of six
   (prompts/CHANGELOG.md). v2's other two runs met the database deadlock (failure 2).
-- **v2 to final:** system prompt v3 (a saved answer language is repeated after the question:
+- **v2 to v3:** system prompt v3 (a saved answer language is repeated after the question:
   m02 went from 1 of 3 runs to 3 of 3), the database's lock, the rerank cap (block 4), and
   the two holes the review found (block 4, "Guardrail checks").
+- **v3 to the final version:** system prompt v4 adds a note on placeholders, which only the
+  service sends (block 4, "Guardrail checks"), so the evals' prompt stayed v3's. Then on 10
+  December v5 and v6 told the model the date (failures 4 and 5), and two checks changed: the
+  pattern for "the documents don't say" allows a longer subject, and a04 checks the answer's
+  language.
 
-The final runs failed twice. a06 in run 3 is failure 3 below. a12 in run 1 was the checker's:
-the answer was a correct abstention, "У доступних офіційних документах розмір мінімальної
-зарплати на 2027 рік не зазначений", and the pattern for "the documents don't say" didn't know
-"не зазначений". The pattern knows it now (`test_abstention_is_recognised_however_it_is_worded`);
-the numbers above are as the run measured them.
+v3's runs failed twice: a06 in run 3 (failure 3), and a12 in run 1, which was the checker's.
+Its answer, "У доступних офіційних документах розмір мінімальної зарплати на 2027 рік не
+зазначений", is a correct abstention, and the pattern didn't know "не зазначений".
 
-Cost: the final runs spent $0.0515 on 105 tasks, $0.49 per 1000, at 10,459 tokens a task. The
-checks are code, so there is no judge to pay. Block 4 has the cost of 1000 ordinary requests.
+The final runs, v6, failed none. Three prompts ran on 10 December, three runs each: v4 with no
+date, v5 with the date and two rules about dated documents, v6 with the date alone. Scored with
+today's checks, and with the benchmark of 72 requests through the API (block 4):
 
-## Block 3: three failures
+| 10 December | v4 | v5 | Final: v6 |
+|---|--:|--:|--:|
+| Tasks passed, with today's checks | 0.981 | 0.971 | **1.0** |
+| … as the runs measured them | 0.971 | 0.981 | 1.0 |
+| Answers that doubt a 2026 document's date | 2 | 0 | 0 |
+| a06, the changed pay rule | 2/3 | 3/3 | 3/3 |
+| a04 answered in English, the question's language | 3/3 | 1/3 | 3/3 |
+| a04 within its three searches | 2/3 | 1/3 | 3/3 |
+| Corpus searches in 105 task runs | 94 | 100 | 91 |
+| Latency p50 / p95 | 5.8 s / 25.1 s | 5.8 s / 22.9 s | 5.1 s / 17.7 s |
+| Benchmark: requests stopped at a limit, of 72 | 1 (v3, 1 Dec) | 8 | 1 |
+| Benchmark: input tokens a request | 11,362 (v3, 1 Dec) | 15,079 | 12,006 |
+| Benchmark: cost of 1000 requests | $0.53 (v3, 1 Dec) | $0.64 | $0.57 |
+
+v4's failures were the date (failure 4) and a11 in run 3, the checker's again. "У наявних
+офіційних документах цього корпусу ставки єдиного податку для ФОП третьої групи на 2026 рік
+немає…" refuses, but the pattern allowed 60 characters between "документах" and "немає", and
+this subject took 72. It allows 100 now, and `test_abstention_is_recognised_however_it_is_worded`
+has both sentences. v5's are failure 5. v4 has no benchmark of its own: it differs from v3 only
+in a note the benchmark's questions never trigger.
+
+Cost: the final runs spent $0.059 on 105 tasks, $0.57 per 1000, at 10,145 tokens a task (v3:
+$0.49 at 10,459). The checks are code, so there is no judge to pay. Block 4 has the cost of
+1000 ordinary requests.
+
+## Block 3: five failures
 
 ### 1. "The search is unavailable", with no fault injected
 
@@ -161,6 +247,59 @@ but the FAQ and the resolution are different documents. A link between documents
 same norm (the resolution amends Resolution 76, which the FAQ explains) would let
 `search_corpus` return the amendment alongside the FAQ. Until then, the evals report the rate:
 a06 passes 2 of 3.
+
+**On 10 December.** v4's runs passed a06 2 of 3 again, but the miss was failure 4's. v5's and
+v6's passed it 3 of 3 each. Six runs don't prove the one-search miss gone; the fix in code above
+still stands.
+
+### 4. "Dated after today": the model's own date
+
+**What happened.** The evals of system prompt v4 (10 December) failed 3 of 105 task runs, and
+in two of them the model doubted this year's documents for their dates. a06 in run 2 answered
+2.5 minimum wages after three searches and a list of the documents, adding that its sources,
+"датовані березнем 2026 року", were "пізніше за сьогоднішню дату, 31 січня 2026 року". a04 in
+run 3 searched four times and listed the documents, hit the token limit, and answered that it
+couldn't rely on the resolution of 30 May 2026, dated "after today's date".
+
+**Cause.** The agent never told the model the date. The model took its own sense of it, 31
+January 2026, for today, while the corpus runs to August 2026. None of the 105 runs committed on
+1 December (v3) says this, and neither does any trace of the service: rare, but nothing
+prevented it, and the questions it hits are about this year's rules, the ones this project is
+for.
+
+**Fix.** The model is told today's date in Kyiv, right after the system prompt so that its
+cached prefix stays the same from day to day (prompts/CHANGELOG.md). v5 added two rules about
+dated documents, which cost more than they fixed (failure 5); v6 gives the date alone. The answer cache leaves the date out
+of its key on purpose: the date changes an answer only on the day a rule in the corpus takes
+effect, and with it in the key the degraded mode could serve nothing from before today.
+`test_the_model_is_told_todays_date_after_the_system_prompt` checks where the date goes. In the
+runs of v5 and v6 no answer doubts a date, and a06 passes 3 of 3 on each.
+
+### 5. v5's fix read whole documents
+
+**What happened.** v5 passed the evals (0.981 as measured), but a04 failed 2 of 3 on a fourth
+search where the task allows three, and answered its English question in Ukrainian in 2 of 3
+runs, which v3's and v4's six runs never did. The benchmark showed more: 8 of 72 requests
+stopped at the token limit, against 1 on 1 December, all on this year's rules: a reserved
+employee's pay (3 times), the August 2026 letter on average pay (2), the Diia City criterion
+(2), the renewed certificates' term (1, the pitch's first question). Each read one document
+three to seven times in a row, page after page. Input tokens rose from 11,362 to 15,079 a
+request, and the cost from $0.53 to $0.64 per 1000.
+
+**Cause.** v5's note on the date also said that of two documents that disagree, "the newer one
+wins, unless it says it takes effect after today". That sends the model through a whole
+resolution for its date of effect. The system prompt has said to answer from the newer source
+since v2, so the clause added nothing but the reading.
+
+**Fix.** System prompt v6 keeps the date and drops both rules about dated documents. Its evals
+passed all 105 task runs, a04 in English and within three searches each time, and its benchmark
+stopped 1 request of 72: the August letter, which stopped once on 1 December too. It used 12,006
+input tokens a request, at $0.57 per 1000. The budget of three searches and the answer's
+language remain rules in the prompt, not limits in code (8 model calls, 12 tool calls, 60,000
+tokens); a04 checks both, so a regression shows.
+
+**What it showed.** The evals alone would have kept v5: it passed them. Only the benchmark,
+through the API on the questions a user asks, showed what the fix cost.
 
 ## Block 3: faults
 
@@ -239,6 +378,15 @@ What the numbers say:
   nothing else on the laptop, measured −49%; a few short test runs overlapped the before
   benchmark. So count on 2.3-2.6 s, 23-26% of the mean.
 
+**The final version** (10 December, system prompt v6, the same 72 requests,
+`evals/service/v6.json`): e2e p50 4.03 s, mean 7.75 s, p99 29.6 s; TTFT p50 3.75 s; 71 answered
+and 1 stopped at a limit. Against "after" on 1 December the median is a little faster and the
+mean 0.7 s slower, 0.4 s of it in the query's embedding over the API (1.23 s against 0.82 s), the
+network's variance. v5's run the same day (`v5.json`) shows what v6 fixed: 8 stopped, a mean of
+8.03 s and a p99 of 37.5 s (failure 5). v5's benchmark ran twice: the first run overlapped slide
+rendering on the same laptop, and the second, with nothing else on, agreed with it on the mean
+(8.03 s) and on which questions stopped.
+
 ## Block 4: cost
 
 The after run's 71 warm requests used 11,362 input and 252 output tokens each, on average in
@@ -254,7 +402,9 @@ The after run's 71 warm requests used 11,362 input and 252 output tokens each, o
 | Redis and the MCP server | $0 | local |
 | **Total** | **$0.53** | |
 
-Block 3's eval tasks cost about the same: $0.49 per 1000, at 10,459 tokens a task.
+The final version, v6, costs $0.57 per 1000 requests (`v6.json`), at 12,006 input and 247 output
+tokens a request; v5, which read more, cost $0.64 (failure 5). Block 3's eval tasks on v6 cost
+$0.57 per 1000, at 10,145 tokens a task.
 
 A call that fails over costs more: Claude Haiku is billed at list price here, without the
 cache discount, and its tokenizer counts more tokens for the same prompt. In the alert demo a
@@ -308,7 +458,8 @@ both blocks' evals, before and after:
 | … unauthorized actions | 0 | 0 | 0 |
 
 The cap is kept: every metric stays above its threshold, and the thresholds are block 2's and
-block 3's own, unchanged. Notes:
+block 3's own, unchanged (as they were on 1 December; on 10 December they were raised, see
+"The final version"). Notes:
 - **Block 2's two columns differ only by the cap:** the same corpus, prompts and models, on the
   same day (`python main.py rag eval` without the cap, then `rag all` with it; the second is in
   `evals/results/`).
@@ -343,6 +494,15 @@ Reviewing the service before these runs found two holes, now fixed and tested:
 - **The address check matched substrings.** If the user wrote `reports.user@example.com`,
   the agent could send to `user@example.com`, a different mailbox. Now only an address the
   user wrote in full is theirs (`test_only_an_address_the_user_wrote_in_full_is_theirs`).
+
+A third was found on 9 December by the first run of `make demo`, which asks the API, not the
+agent, to send a report. The service masked the address, so the model read "Надішли на
+[EMAIL_1] звіт…", took the placeholder for a template's blank and asked for a real address:
+through the API, no report could be proposed. The agent's evals call the agent without the
+service, so nothing in them is masked. System prompt v4 tells the model what placeholders
+are, only when the service masked something (prompts/CHANGELOG.md). Since then the demo's action
+scene passed three runs of three: a person's yes, one email to the address the user wrote, and
+the same yes again sent nothing.
 
 ## Block 4: the alert, firing
 

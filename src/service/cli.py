@@ -1,7 +1,10 @@
 """`python main.py service <command>`: the service's commands.
 
 service run [--port 8000]   the API (`make serve`; Docker: `docker compose up`)
-service bench [--passes 3]  the latency and cost benchmark (`make bench`)
+service bench [--passes 3]  the latency and cost benchmark (`make bench`; `--label v6`
+                            writes evals/service/v6.json)
+service demo [--pitch]      a narrated walk through the service, for a talk (`make demo`;
+                            `make pitch`: the four scenes of the five-minute pitch)
 """
 
 import logging
@@ -15,6 +18,10 @@ def main(argv: list[str]) -> int:
         from service.bench import main as bench
 
         return bench(rest)
+    if command == "demo":
+        from service.demo import main as demo
+
+        return demo(rest)
     if command == "alert-demo":
         import asyncio
 
